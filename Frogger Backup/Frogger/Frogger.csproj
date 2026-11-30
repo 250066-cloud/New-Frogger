@@ -219,5 +219,17 @@
   <ItemGroup>
     <None Include="Resources\Screenshot_2026-11-28_145922-removebg-preview.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\frogger_background.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\frogger_background1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\frogger_background %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\frogger_background %282%29.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

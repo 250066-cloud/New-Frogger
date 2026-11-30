@@ -182,11 +182,141 @@ namespace Frogger
                 moveLog();
                 isTouching();
                 ride();
-                Thread.Sleep(1);
+                fellOff();
+                //Thread.Sleep(1);
+                Console.WriteLine(playerPosX);
             };
             t.Interval = 16;
             t.Start();
             
+        }
+
+        void fellOff()
+        {
+
+            //turtles
+            //row 1 
+
+            //turtle 1
+            if (picFrog.Bounds.IntersectsWith(picTurtle1Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 2
+            else if (picFrog.Bounds.IntersectsWith(picTurtle2Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 3
+            else if (picFrog.Bounds.IntersectsWith(picTurtle3Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 4
+            else if (picFrog.Bounds.IntersectsWith(picTurtle4Row1Water.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 5
+            else if (picFrog.Bounds.IntersectsWith(picTurtle5Row1Water.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 6
+            else if (picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 7
+            else if (picFrog.Bounds.IntersectsWith(picTurtle7Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 8
+            else if (picFrog.Bounds.IntersectsWith(picTurtle8Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 9
+            else if (picFrog.Bounds.IntersectsWith(picTurtle9Row1.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+
+            //row 2 
+
+            //turtle 1
+            else if (picFrog.Bounds.IntersectsWith(picTurtle1Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 2
+            else if (picFrog.Bounds.IntersectsWith(picTurtle2Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 3
+            else if (picFrog.Bounds.IntersectsWith(picTurtle3Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 4
+            else if (picFrog.Bounds.IntersectsWith(picTurtle4Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 5
+            else if (picFrog.Bounds.IntersectsWith(picTurtle5Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 6
+            else if (picFrog.Bounds.IntersectsWith(picTurtle6Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 7
+            else if (picFrog.Bounds.IntersectsWith(picTurtle7Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+            //turtle 8
+            else if (picFrog.Bounds.IntersectsWith(picTurtle8Row2.Bounds) && picFrog.Left <= 0)
+            {
+                updateLives();
+            }
+
+            //Logs
+
+            //Row1
+
+            //Log1
+            else if (picFrog.Bounds.IntersectsWith(picLog1Row1.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            {
+                updateLives();
+            }
+            //Log 2
+            else if (picFrog.Bounds.IntersectsWith(picLog2Row1.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            {
+                updateLives();
+            }
+            //Log3
+            else if (picFrog.Bounds.IntersectsWith(picLog3Row1.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            {
+                updateLives();
+            }
+
+            // Row2
+
+            //Log2
+            else if (picFrog.Bounds.IntersectsWith(picLog1Row2.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            {
+                updateLives();
+            }
+            else if (picFrog.Bounds.IntersectsWith(picLog2Row2.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            {
+                updateLives();
+            }
         }
 
         void ride()
@@ -196,6 +326,7 @@ namespace Frogger
             if (picFrog.Bounds.IntersectsWith(picTurtle1Row1.Bounds))
             {
                 picFrog.Left -= 10;
+                playerPosX -= 1;
 
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle2Row1.Bounds))
@@ -983,8 +1114,8 @@ namespace Frogger
                 
                 //reset player's position
                 lives -= 1;
-                picFrog.Left = 309;
-                picFrog.Top = 581;
+                picFrog.Left = 308;
+                picFrog.Top = 653;
                 playerPosX = 0;
                 playerPosY= 0;
                 setAimTarget(0);
@@ -1302,10 +1433,9 @@ namespace Frogger
                         setAimTarget(180);
                     }
                     break;
-
                 //move right
                 case Keys.D:
-                    if (playerPosX <11)
+                    if (picFrog.Right <= this.ClientSize.Width)
                     {
                         picFrog.Left += picFrog.Width;
                         playerPosX += 1;
@@ -1315,7 +1445,7 @@ namespace Frogger
 
 
                 case Keys.Right:
-                    if (playerPosX < 11)
+                    if (picFrog.Right <= this.ClientSize.Width)
                     {
                         picFrog.Left += picFrog.Width;
                         playerPosX += 1;
@@ -1325,7 +1455,7 @@ namespace Frogger
 
                 //move left
                 case Keys.A:
-                    if (playerPosX > -13)
+                    if (picFrog.Left >= 0)
                     {
                         picFrog.Left -= picFrog.Width;
                         playerPosX -= 1;
@@ -1334,7 +1464,7 @@ namespace Frogger
                     break;
 
                 case Keys.Left:
-                    if (playerPosX > -13)
+                    if (picFrog.Left >= 0)
                     {
                         picFrog.Left -= picFrog.Width;
                         playerPosX -= 1;
@@ -1354,6 +1484,11 @@ namespace Frogger
 
             setScore();
             //Console.WriteLine("X: " + playerPosX + "\nY: " + playerPosY + "\nMax: " + maxXRowReached + "\nadvanced: " + hasAdvanced + "\nscore: " + maxXRowReached * 10);
+
+        }
+
+        private void picLife2_Click(object sender, EventArgs e)
+        {
 
         }
 
