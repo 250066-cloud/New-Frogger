@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -155,6 +156,7 @@ namespace Frogger
 
 
             InitializeComponent();
+            picFrog.Anchor = AnchorStyles.None;
 
             this.DoubleBuffered = true;
 
@@ -184,7 +186,7 @@ namespace Frogger
                 ride();
                 fellOff();
                 //Thread.Sleep(1);
-                Console.WriteLine(playerPosX);
+                Console.WriteLine(playerPosY);
             };
             t.Interval = 16;
             t.Start();
@@ -1394,40 +1396,55 @@ namespace Frogger
         }
         private void onKeyPress(object sender, KeyEventArgs e)
         {
-
-
             //player movement
 
             switch (e.KeyCode)
             {
-
-                //move up
                 case Keys.W:
-                    picFrog.Top -= 37; 
-                    playerPosY += 1;
-                    setAimTarget(0);
+                    if (playerPosY >= 7)
+                    {
+                        picFrog.Top -= 70;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
+                    else
+                    {
+                        picFrog.Top -= 50;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
                     break;
 
                 case Keys.Up:
-                    picFrog.Top -= 37;
-                    playerPosY += 1;
-                    setAimTarget(0);
+                    if (playerPosY >= 7)
+                    {
+                        picFrog.Top -= 70;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
+                    else
+                    {
+                        picFrog.Top -= 50;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
                     break;
 
                 //move down
                 case Keys.S:
                     if (playerPosY >0){
-                        picFrog.Top += 37;
+                        picFrog.Top += 50;
                         playerPosY -= 1;
                         hasAdvanced = false;
                         setAimTarget(180);
                     }
+
                     break;
 
                 case Keys.Down:
                     if (playerPosY > 0)
                     {
-                        picFrog.Top += 37;
+                        picFrog.Top += 50;
                         playerPosY -= 1;
                         hasAdvanced = false;
                         setAimTarget(180);
@@ -1488,6 +1505,11 @@ namespace Frogger
         }
 
         private void picLife2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picTurtle1Row2_Click(object sender, EventArgs e)
         {
 
         }

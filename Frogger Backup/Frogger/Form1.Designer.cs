@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.score_label = new System.Windows.Forms.Label();
-            this.picFrog = new System.Windows.Forms.PictureBox();
             this.picVehicle1Row1 = new System.Windows.Forms.PictureBox();
             this.picVehicle1Row2 = new System.Windows.Forms.PictureBox();
             this.picVehicle1Row3 = new System.Windows.Forms.PictureBox();
@@ -80,7 +79,7 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.picFrog)).BeginInit();
+            this.picFrog = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).BeginInit();
@@ -129,6 +128,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFrog)).BeginInit();
             this.SuspendLayout();
             // 
             // score_label
@@ -142,18 +142,6 @@
             this.score_label.Size = new System.Drawing.Size(34, 35);
             this.score_label.TabIndex = 1;
             this.score_label.Text = "0";
-            // 
-            // picFrog
-            // 
-            this.picFrog.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.picFrog.BackColor = System.Drawing.Color.Transparent;
-            this.picFrog.Image = global::Frogger.Properties.Resources.New_Project__3__removebg_preview13;
-            this.picFrog.Location = new System.Drawing.Point(308, 653);
-            this.picFrog.Name = "picFrog";
-            this.picFrog.Size = new System.Drawing.Size(25, 24);
-            this.picFrog.TabIndex = 2;
-            this.picFrog.TabStop = false;
-            this.picFrog.Click += new System.EventHandler(this.picFrog_Click);
             // 
             // picVehicle1Row1
             // 
@@ -392,7 +380,7 @@
             // 
             this.picTurtle1Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle1Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle1Row1.Location = new System.Drawing.Point(538, 293);
+            this.picTurtle1Row1.Location = new System.Drawing.Point(538, 290);
             this.picTurtle1Row1.Name = "picTurtle1Row1";
             this.picTurtle1Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle1Row1.TabIndex = 27;
@@ -402,7 +390,7 @@
             // 
             this.picTurtle3Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle3Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle3Row1.Location = new System.Drawing.Point(436, 293);
+            this.picTurtle3Row1.Location = new System.Drawing.Point(436, 290);
             this.picTurtle3Row1.Name = "picTurtle3Row1";
             this.picTurtle3Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle3Row1.TabIndex = 28;
@@ -412,7 +400,7 @@
             // 
             this.picTurtle2Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle2Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle2Row1.Location = new System.Drawing.Point(487, 293);
+            this.picTurtle2Row1.Location = new System.Drawing.Point(487, 290);
             this.picTurtle2Row1.Name = "picTurtle2Row1";
             this.picTurtle2Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle2Row1.TabIndex = 29;
@@ -423,7 +411,7 @@
             this.picTurtle5Row1Water.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle5Row1Water.ErrorImage = global::Frogger.Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview;
             this.picTurtle5Row1Water.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle5Row1Water.Location = new System.Drawing.Point(287, 293);
+            this.picTurtle5Row1Water.Location = new System.Drawing.Point(287, 290);
             this.picTurtle5Row1Water.Name = "picTurtle5Row1Water";
             this.picTurtle5Row1Water.Size = new System.Drawing.Size(50, 50);
             this.picTurtle5Row1Water.TabIndex = 32;
@@ -433,7 +421,7 @@
             // 
             this.picTurtle6Row1Water.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle6Row1Water.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle6Row1Water.Location = new System.Drawing.Point(236, 293);
+            this.picTurtle6Row1Water.Location = new System.Drawing.Point(236, 290);
             this.picTurtle6Row1Water.Name = "picTurtle6Row1Water";
             this.picTurtle6Row1Water.Size = new System.Drawing.Size(50, 50);
             this.picTurtle6Row1Water.TabIndex = 31;
@@ -443,7 +431,7 @@
             // 
             this.picTurtle4Row1Water.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle4Row1Water.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle4Row1Water.Location = new System.Drawing.Point(338, 293);
+            this.picTurtle4Row1Water.Location = new System.Drawing.Point(338, 290);
             this.picTurtle4Row1Water.Name = "picTurtle4Row1Water";
             this.picTurtle4Row1Water.Size = new System.Drawing.Size(50, 50);
             this.picTurtle4Row1Water.TabIndex = 30;
@@ -453,7 +441,7 @@
             // 
             this.picTurtle8Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle8Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle8Row1.Location = new System.Drawing.Point(86, 293);
+            this.picTurtle8Row1.Location = new System.Drawing.Point(86, 290);
             this.picTurtle8Row1.Name = "picTurtle8Row1";
             this.picTurtle8Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle8Row1.TabIndex = 35;
@@ -463,7 +451,7 @@
             // 
             this.picTurtle9Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle9Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle9Row1.Location = new System.Drawing.Point(35, 293);
+            this.picTurtle9Row1.Location = new System.Drawing.Point(35, 290);
             this.picTurtle9Row1.Name = "picTurtle9Row1";
             this.picTurtle9Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle9Row1.TabIndex = 34;
@@ -473,7 +461,7 @@
             // 
             this.picTurtle7Row1.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle7Row1.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle7Row1.Location = new System.Drawing.Point(137, 293);
+            this.picTurtle7Row1.Location = new System.Drawing.Point(137, 290);
             this.picTurtle7Row1.Name = "picTurtle7Row1";
             this.picTurtle7Row1.Size = new System.Drawing.Size(50, 50);
             this.picTurtle7Row1.TabIndex = 33;
@@ -483,7 +471,7 @@
             // 
             this.picLog1Row1.BackColor = System.Drawing.Color.Transparent;
             this.picLog1Row1.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_27_231657_removebg_preview;
-            this.picLog1Row1.Location = new System.Drawing.Point(35, 259);
+            this.picLog1Row1.Location = new System.Drawing.Point(35, 230);
             this.picLog1Row1.Name = "picLog1Row1";
             this.picLog1Row1.Size = new System.Drawing.Size(130, 32);
             this.picLog1Row1.TabIndex = 36;
@@ -493,7 +481,7 @@
             // 
             this.picLog3Row1.BackColor = System.Drawing.Color.Transparent;
             this.picLog3Row1.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_27_231657_removebg_preview;
-            this.picLog3Row1.Location = new System.Drawing.Point(436, 259);
+            this.picLog3Row1.Location = new System.Drawing.Point(436, 230);
             this.picLog3Row1.Name = "picLog3Row1";
             this.picLog3Row1.Size = new System.Drawing.Size(130, 32);
             this.picLog3Row1.TabIndex = 37;
@@ -503,7 +491,7 @@
             // 
             this.picLog1Row2.BackColor = System.Drawing.Color.Transparent;
             this.picLog1Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview;
-            this.picLog1Row2.Location = new System.Drawing.Point(35, 217);
+            this.picLog1Row2.Location = new System.Drawing.Point(35, 168);
             this.picLog1Row2.Name = "picLog1Row2";
             this.picLog1Row2.Size = new System.Drawing.Size(280, 30);
             this.picLog1Row2.TabIndex = 39;
@@ -514,7 +502,7 @@
             // 
             this.picLog2Row2.BackColor = System.Drawing.Color.Transparent;
             this.picLog2Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview;
-            this.picLog2Row2.Location = new System.Drawing.Point(436, 217);
+            this.picLog2Row2.Location = new System.Drawing.Point(436, 170);
             this.picLog2Row2.Name = "picLog2Row2";
             this.picLog2Row2.Size = new System.Drawing.Size(280, 30);
             this.picLog2Row2.TabIndex = 40;
@@ -525,7 +513,7 @@
             // 
             this.picLog2Row1.BackColor = System.Drawing.Color.Transparent;
             this.picLog2Row1.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_27_231657_removebg_preview;
-            this.picLog2Row1.Location = new System.Drawing.Point(236, 259);
+            this.picLog2Row1.Location = new System.Drawing.Point(236, 230);
             this.picLog2Row1.Name = "picLog2Row1";
             this.picLog2Row1.Size = new System.Drawing.Size(130, 32);
             this.picLog2Row1.TabIndex = 41;
@@ -535,7 +523,7 @@
             // 
             this.picTurtle6Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle6Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle6Row2.Location = new System.Drawing.Point(185, 86);
+            this.picTurtle6Row2.Location = new System.Drawing.Point(185, 90);
             this.picTurtle6Row2.Name = "picTurtle6Row2";
             this.picTurtle6Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle6Row2.TabIndex = 50;
@@ -545,7 +533,7 @@
             // 
             this.picTurtle5Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle5Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle5Row2.Location = new System.Drawing.Point(236, 86);
+            this.picTurtle5Row2.Location = new System.Drawing.Point(236, 90);
             this.picTurtle5Row2.Name = "picTurtle5Row2";
             this.picTurtle5Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle5Row2.TabIndex = 48;
@@ -556,7 +544,7 @@
             this.picTurtle4Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle4Row2.ErrorImage = global::Frogger.Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview;
             this.picTurtle4Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle4Row2.Location = new System.Drawing.Point(336, 86);
+            this.picTurtle4Row2.Location = new System.Drawing.Point(336, 90);
             this.picTurtle4Row2.Name = "picTurtle4Row2";
             this.picTurtle4Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle4Row2.TabIndex = 47;
@@ -566,7 +554,7 @@
             // 
             this.picTurtle3Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle3Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle3Row2.Location = new System.Drawing.Point(387, 86);
+            this.picTurtle3Row2.Location = new System.Drawing.Point(387, 90);
             this.picTurtle3Row2.Name = "picTurtle3Row2";
             this.picTurtle3Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle3Row2.TabIndex = 45;
@@ -576,7 +564,7 @@
             // 
             this.picTurtle2Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle2Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle2Row2.Location = new System.Drawing.Point(486, 86);
+            this.picTurtle2Row2.Location = new System.Drawing.Point(486, 90);
             this.picTurtle2Row2.Name = "picTurtle2Row2";
             this.picTurtle2Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle2Row2.TabIndex = 44;
@@ -586,17 +574,18 @@
             // 
             this.picTurtle1Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle1Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle1Row2.Location = new System.Drawing.Point(537, 86);
+            this.picTurtle1Row2.Location = new System.Drawing.Point(537, 90);
             this.picTurtle1Row2.Name = "picTurtle1Row2";
             this.picTurtle1Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle1Row2.TabIndex = 42;
             this.picTurtle1Row2.TabStop = false;
+            this.picTurtle1Row2.Click += new System.EventHandler(this.picTurtle1Row2_Click);
             // 
             // picTurtle8Row2
             // 
             this.picTurtle8Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle8Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle8Row2.Location = new System.Drawing.Point(35, 86);
+            this.picTurtle8Row2.Location = new System.Drawing.Point(35, 90);
             this.picTurtle8Row2.Name = "picTurtle8Row2";
             this.picTurtle8Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle8Row2.TabIndex = 52;
@@ -606,7 +595,7 @@
             // 
             this.picTurtle7Row2.BackColor = System.Drawing.Color.Transparent;
             this.picTurtle7Row2.Image = global::Frogger.Properties.Resources.Turtle___Frogger_29___10_removebg_preview;
-            this.picTurtle7Row2.Location = new System.Drawing.Point(86, 86);
+            this.picTurtle7Row2.Location = new System.Drawing.Point(86, 90);
             this.picTurtle7Row2.Name = "picTurtle7Row2";
             this.picTurtle7Row2.Size = new System.Drawing.Size(50, 50);
             this.picTurtle7Row2.TabIndex = 51;
@@ -653,6 +642,18 @@
             this.pictureBox3.Size = new System.Drawing.Size(30, 30);
             this.pictureBox3.TabIndex = 56;
             this.pictureBox3.TabStop = false;
+            // 
+            // picFrog
+            // 
+            this.picFrog.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.picFrog.BackColor = System.Drawing.Color.Transparent;
+            this.picFrog.Image = global::Frogger.Properties.Resources.New_Project__3__removebg_preview13;
+            this.picFrog.Location = new System.Drawing.Point(308, 653);
+            this.picFrog.Name = "picFrog";
+            this.picFrog.Size = new System.Drawing.Size(25, 24);
+            this.picFrog.TabIndex = 2;
+            this.picFrog.TabStop = false;
+            this.picFrog.Click += new System.EventHandler(this.picFrog_Click);
             // 
             // Form1
             // 
@@ -715,7 +716,6 @@
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.onKeyPress);
-            ((System.ComponentModel.ISupportInitialize)(this.picFrog)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).EndInit();
@@ -764,6 +764,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFrog)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -771,7 +772,6 @@
 
         #endregion
         private System.Windows.Forms.Label score_label;
-        private System.Windows.Forms.PictureBox picFrog;
         public System.Windows.Forms.PictureBox picVehicle1Row1;
         public System.Windows.Forms.PictureBox picVehicle1Row2;
         public System.Windows.Forms.PictureBox picVehicle1Row3;
@@ -821,6 +821,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.PictureBox picFrog;
     }
 }
 
