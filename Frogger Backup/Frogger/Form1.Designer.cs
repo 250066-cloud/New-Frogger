@@ -80,6 +80,7 @@
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.picFrog = new System.Windows.Forms.PictureBox();
+            this.panWater = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).BeginInit();
@@ -655,6 +656,14 @@
             this.picFrog.TabStop = false;
             this.picFrog.Click += new System.EventHandler(this.picFrog_Click);
             // 
+            // panWater
+            // 
+            this.panWater.BackColor = System.Drawing.Color.Transparent;
+            this.panWater.Location = new System.Drawing.Point(2, 90);
+            this.panWater.Name = "panWater";
+            this.panWater.Size = new System.Drawing.Size(596, 250);
+            this.panWater.TabIndex = 57;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -712,6 +721,7 @@
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pictureBox3);
+            this.Controls.Add(this.panWater);
             this.Name = "Form1";
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -822,6 +832,7 @@
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox picFrog;
+        private System.Windows.Forms.Panel panWater;
     }
 }
 

@@ -37,7 +37,7 @@ namespace Frogger
         int maxXRowReached = 0;
         bool hasAdvanced = false;
         int lives = 3;
-        bool underwater = false;
+        bool riding = true;
 
         Image turtleUp, turtleHalf, turtleSunk;
         Image frogUp, frogRight, frogDown, frogLeft;
@@ -186,7 +186,6 @@ namespace Frogger
                 ride();
                 fellOff();
                 //Thread.Sleep(1);
-                Console.WriteLine(playerPosY);
             };
             t.Interval = 16;
             t.Start();
@@ -322,80 +321,96 @@ namespace Frogger
         }
 
         void ride()
-        {
+        { 
             //turles
             //row 1
             if (picFrog.Bounds.IntersectsWith(picTurtle1Row1.Bounds))
             {
-                picFrog.Left -= 10;
-                playerPosX -= 1;
-
+                riding = true;
+                picFrog.Left -= 10;;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle2Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
+
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle3Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle4Row1Water.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle5Row1Water.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds))
             {
-                picFrog.Left -= 10;
+                riding = true;
+                picFrog.Left -= 10;;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle7Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle8Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle9Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
 
             //row 2
             else if (picFrog.Bounds.IntersectsWith(picTurtle1Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
 
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle2Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle3Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle4Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle5Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle6Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle7Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle8Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left -= 10;
             }
 
@@ -405,26 +420,32 @@ namespace Frogger
 
             else if (picFrog.Bounds.IntersectsWith(picLog1Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left += 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picLog2Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left += 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picLog3Row1.Bounds))
             {
+                riding = true;
                 picFrog.Left += 10;
             }
 
             //row 2
             else if (picFrog.Bounds.IntersectsWith(picLog1Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left += 10;
             }
             else if (picFrog.Bounds.IntersectsWith(picLog2Row2.Bounds))
             {
+                riding = true;
                 picFrog.Left += 10;
             }
+            else { riding = false; }    
 
 
         }
@@ -1274,6 +1295,8 @@ namespace Frogger
         void isTouching()
         {
 
+            riding = false; 
+
             // row 1
             if (picFrog.Bounds.IntersectsWith(picVehicle1Row1.Bounds))
             {
@@ -1368,6 +1391,13 @@ namespace Frogger
                 updateLives();
             }
             else if (picFrog.Bounds.IntersectsWith(picVehicle4Row5.Bounds))
+            {
+                updateLives();
+            }
+
+            //Water
+
+            else if(riding == false && picFrog.Bounds.IntersectsWith(panWater.Bounds))
             {
                 updateLives();
             }
