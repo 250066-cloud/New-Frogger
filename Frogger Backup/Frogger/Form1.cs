@@ -38,7 +38,7 @@ namespace Frogger
         bool hasAdvanced = false;
         int lives = 3;
         bool riding = true;
-
+        bool underwater = false;
         Image turtleUp, turtleHalf, turtleSunk;
         Image frogUp, frogRight, frogDown, frogLeft;
 
@@ -185,6 +185,7 @@ namespace Frogger
                 isTouching();
                 ride();
                 fellOff();
+                Drown();
                 //Thread.Sleep(1);
             };
             t.Interval = 16;
@@ -438,12 +439,12 @@ namespace Frogger
             else if (picFrog.Bounds.IntersectsWith(picLog1Row2.Bounds))
             {
                 riding = true;
-                picFrog.Left += 10;
+                picFrog.Left -= 5;
             }
             else if (picFrog.Bounds.IntersectsWith(picLog2Row2.Bounds))
             {
                 riding = true;
-                picFrog.Left += 10;
+                picFrog.Left -= 5;
             }
             else { riding = false; }    
 
@@ -451,7 +452,7 @@ namespace Frogger
         }
 
         void moveCar()
-        {;
+        {
 
             //ROW 1
 
@@ -794,6 +795,7 @@ namespace Frogger
                 }
                 if (turtle4Row1PosX == -18 || turtle4Row1PosX == 42)
                 {
+                    underwater = true;
                     picTurtle4Row1Water.Visible = false;
                 }
                 if (turtle4Row1PosX == -24 || turtle4Row1PosX == 36)
@@ -802,6 +804,7 @@ namespace Frogger
                 }
                 if (turtle4Row1PosX == -28 || turtle4Row1PosX == 32)
                 {
+                    underwater = false;
                     Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
                     picTurtle4Row1Water.Image = img;
                 }
@@ -837,6 +840,7 @@ namespace Frogger
                 }
                  if (turtle5Row1PosX == -18 || turtle5Row1PosX == 42)
                 {
+                    underwater = true;
                     picTurtle5Row1Water.Visible = false;
                 }
                 if (turtle5Row1PosX == -24 || turtle5Row1PosX == 36)
@@ -847,6 +851,7 @@ namespace Frogger
                 {
                     Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
                     picTurtle5Row1Water.Image = img;
+                    underwater = false;
                 }
                 if (turtle5Row1PosX == -32 || turtle5Row1PosX == 28)
                 {
@@ -880,6 +885,7 @@ namespace Frogger
                 }
                 if (turtle6Row1PosX == -18 || turtle6Row1PosX == 42)
                 {
+                    underwater = true;
                     picTurtle6Row1Water.Visible = false;
                 }
                 if (turtle6Row1PosX == -24 || turtle6Row1PosX == 36)
@@ -888,6 +894,7 @@ namespace Frogger
                 }
                 if (turtle6Row1PosX == -28 || turtle6Row1PosX == 32)
                 {
+                    underwater = false;
                     Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
                     picTurtle6Row1Water.Image = img;
                 }
@@ -1095,25 +1102,25 @@ namespace Frogger
             //Log 1
             //if (log1Row2PosX >= -120)
             {
-                picLog1Row2.Left += 10;
-                log1Row2PosX += 2;
+                picLog1Row2.Left -= 5;
+                log1Row2PosX -= 1;
             }
-            if (log1Row2PosX >= 120)
+            if (log1Row2PosX <= -120)
             {
-                picLog1Row2.Left = -681;
-                log1Row2PosX = -120;
+                picLog1Row2.Left = 497;
+                log1Row2PosX = 120;
             }
 
             //Log 2
             //if (log2Row2PosX >= -120)
             {
-                picLog2Row2.Left += 10;
-                log2Row2PosX += 2;
+                picLog2Row2.Left -= 5;
+                log2Row2PosX -= 1;
             }
-            if (log2Row2PosX >= 120)
+            if (log2Row2PosX <= -120)
             {
-                picLog2Row2.Left = -280;
-                log2Row2PosX = -120;
+                picLog2Row2.Left = 968;
+                log2Row2PosX = 120;
             }
 
         }
@@ -1395,13 +1402,14 @@ namespace Frogger
                 updateLives();
             }
 
-            //Water
+        }
 
-            else if(riding == false && picFrog.Bounds.IntersectsWith(panWater.Bounds))
+        void Drown()
+        {
+            if ((riding == false && picFrog.Bounds.IntersectsWith(panWater.Bounds)) || (riding&&underwater&& (picFrog.Bounds.IntersectsWith(picTurtle4Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle5Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds))))
             {
                 updateLives();
             }
-
         }
         void setScore()
         {
@@ -1462,7 +1470,14 @@ namespace Frogger
 
                 //move down
                 case Keys.S:
-                    if (playerPosY >0){
+                    if (playerPosY >7)
+                    {
+                        picFrog.Top += 70;
+                        playerPosY -= 1;
+                        hasAdvanced = false;
+                        setAimTarget(180);
+                    }
+                        else if (playerPosY >0){
                         picFrog.Top += 50;
                         playerPosY -= 1;
                         hasAdvanced = false;
@@ -1472,6 +1487,13 @@ namespace Frogger
                     break;
 
                 case Keys.Down:
+                    if (playerPosY >7)
+                    {
+                        picFrog.Top += 70;
+                        playerPosY -= 1;
+                        hasAdvanced = false;
+                        setAimTarget(180);
+                    }
                     if (playerPosY > 0)
                     {
                         picFrog.Top += 50;

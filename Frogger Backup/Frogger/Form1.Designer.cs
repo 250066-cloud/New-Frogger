@@ -312,9 +312,9 @@
             // picLife2
             // 
             this.picLife2.BackColor = System.Drawing.Color.Black;
-            this.picLife2.Location = new System.Drawing.Point(52, 720);
+            this.picLife2.Location = new System.Drawing.Point(48, 705);
             this.picLife2.Name = "picLife2";
-            this.picLife2.Size = new System.Drawing.Size(30, 30);
+            this.picLife2.Size = new System.Drawing.Size(34, 45);
             this.picLife2.TabIndex = 20;
             this.picLife2.TabStop = false;
             this.picLife2.Click += new System.EventHandler(this.picLife2_Click);
@@ -322,18 +322,18 @@
             // picLife1
             // 
             this.picLife1.BackColor = System.Drawing.Color.Black;
-            this.picLife1.Location = new System.Drawing.Point(12, 719);
+            this.picLife1.Location = new System.Drawing.Point(2, 705);
             this.picLife1.Name = "picLife1";
-            this.picLife1.Size = new System.Drawing.Size(30, 30);
+            this.picLife1.Size = new System.Drawing.Size(40, 44);
             this.picLife1.TabIndex = 21;
             this.picLife1.TabStop = false;
             // 
             // picLife3
             // 
             this.picLife3.BackColor = System.Drawing.Color.Black;
-            this.picLife3.Location = new System.Drawing.Point(92, 720);
+            this.picLife3.Location = new System.Drawing.Point(86, 705);
             this.picLife3.Name = "picLife3";
-            this.picLife3.Size = new System.Drawing.Size(30, 30);
+            this.picLife3.Size = new System.Drawing.Size(49, 45);
             this.picLife3.TabIndex = 22;
             this.picLife3.TabStop = false;
             // 
@@ -491,8 +491,8 @@
             // picLog1Row2
             // 
             this.picLog1Row2.BackColor = System.Drawing.Color.Transparent;
-            this.picLog1Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview;
-            this.picLog1Row2.Location = new System.Drawing.Point(35, 168);
+            this.picLog1Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview2;
+            this.picLog1Row2.Location = new System.Drawing.Point(-203, 168);
             this.picLog1Row2.Name = "picLog1Row2";
             this.picLog1Row2.Size = new System.Drawing.Size(280, 30);
             this.picLog1Row2.TabIndex = 39;
@@ -502,8 +502,8 @@
             // picLog2Row2
             // 
             this.picLog2Row2.BackColor = System.Drawing.Color.Transparent;
-            this.picLog2Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview;
-            this.picLog2Row2.Location = new System.Drawing.Point(436, 170);
+            this.picLog2Row2.Image = global::Frogger.Properties.Resources.Screenshot_2026_11_28_145922_removebg_preview1;
+            this.picLog2Row2.Location = new System.Drawing.Point(198, 170);
             this.picLog2Row2.Name = "picLog2Row2";
             this.picLog2Row2.Size = new System.Drawing.Size(280, 30);
             this.picLog2Row2.TabIndex = 40;
