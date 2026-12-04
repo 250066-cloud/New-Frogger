@@ -148,11 +148,11 @@
             this.score_label.BackColor = System.Drawing.Color.Black;
             this.score_label.Font = new System.Drawing.Font("Ravie", 18.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.score_label.ForeColor = System.Drawing.Color.Red;
-            this.score_label.Location = new System.Drawing.Point(254, 714);
+            this.score_label.Location = new System.Drawing.Point(144, 717);
             this.score_label.Name = "score_label";
-            this.score_label.Size = new System.Drawing.Size(34, 35);
+            this.score_label.Size = new System.Drawing.Size(149, 35);
             this.score_label.TabIndex = 1;
-            this.score_label.Text = "0";
+            this.score_label.Text = "SCORE 0";
             // 
             // picVehicle1Row1
             // 
@@ -618,7 +618,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Ravie", 18.75F);
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(141, 715);
+            this.label1.Location = new System.Drawing.Point(144, 717);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(120, 35);
             this.label1.TabIndex = 53;
@@ -730,11 +730,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2_;
             this.ClientSize = new System.Drawing.Size(600, 761);
-            this.Controls.Add(this.picLilyPad2);
-            this.Controls.Add(this.picLilyPad3);
-            this.Controls.Add(this.picLilyPad4);
-            this.Controls.Add(this.picLilyPad5);
-            this.Controls.Add(this.picLilyPad1);
             this.Controls.Add(this.picLife3);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.picLife1);
@@ -787,6 +782,11 @@
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.panWater);
+            this.Controls.Add(this.picLilyPad2);
+            this.Controls.Add(this.picLilyPad3);
+            this.Controls.Add(this.picLilyPad4);
+            this.Controls.Add(this.picLilyPad5);
+            this.Controls.Add(this.picLilyPad1);
             this.Name = "Form1";
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.Form1_Load);

@@ -39,9 +39,19 @@ namespace Frogger
         int lives = 3;
         bool riding = true;
         bool underwater = false;
+        int score;
+        //Lilypad
+        Image landedLilypad;
+        int timesHitLilypad1 = 0;
+        int timesHitLilypad2 = 0;
+        int timesHitLilypad3 = 0;
+        int timesHitLilypad4 = 0;
+        int timesHitLilypad5 = 0;
+        bool hasReachedLilyPad;
+        int lilyPadsReached = 0;
         Image turtleUp, turtleHalf, turtleSunk;
         Image frogUp, frogRight, frogDown, frogLeft;
-        Image landedLilypad;
+       
 
         //vehicles
 
@@ -189,6 +199,10 @@ namespace Frogger
                 ride();
                 fellOff();
                 Drown();
+                reachedLilyPad();
+                setScore();
+                checkHitGrass();
+                checkWin();
                 //Thread.Sleep(1);
             };
             t.Interval = 16;
@@ -1144,132 +1158,9 @@ namespace Frogger
             {
                 
                 //reset player's position
+                maxXRowReached = 0;
                 lives -= 1;
-                picFrog.Left = 308;
-                picFrog.Top = 653;
-                playerPosX = 0;
-                playerPosY= 0;
-                setAimTarget(0);
-
-                //reset row 1 vehicle's position
-                picVehicle1Row1.Left = 535;
-                vehicle1Row1PosX = 0;
-
-                picVehicle2Row1.Left = 354;
-                vehicle2Row1PosX = 0;
-
-                picVehicle3Row1.Left = 174;
-                vehicle3Row1PosX = 0;
-
-                picVehicle4Row1.Left = 12;
-                vehicle4Row1PosX = 0;
-
-                //reset row 2 vehicle's position
-                picVehicle1Row2.Left = 12;
-                vehicle1Row2PosX = 0;
-
-                picVehicle2Row2.Left = 174;
-                vehicle2Row2PosX = 0;
-
-                picVehicle3Row2.Left = 354;
-                vehicle3Row2PosX = 0;
-
-                picVehicle4Row2.Left = 535;
-                vehicle4Row2PosX = 0;
-
-                //reset row 3 vehicle's position
-                picVehicle1Row3.Left = 535;
-                vehicle1Row3PosX = 0;
-
-                picVehicle2Row3.Left = 354;
-                vehicle2Row3PosX = 0;
-
-                picVehicle3Row3.Left = 174;
-                vehicle3Row3PosX = 0;
-
-                picVehicle4Row3.Left = 12;
-                vehicle4Row3PosX = 0;
-
-                //reset row 4 vehicle's position
-                picVehicle1Row4.Left = 12;
-                vehicle1Row4PosX = 0;
-
-                picVehicle2Row4.Left = 174;
-                vehicle2Row4PosX = 0;
-
-                picVehicle3Row4.Left = 354;
-                vehicle3Row4PosX = 0;
-
-                picVehicle4Row4.Left = 535;
-                vehicle4Row4PosX = 0;
-
-                //reset row 5 vehicle's position
-                picVehicle1Row5.Left = 535;
-                vehicle1Row5PosX = 0;
-
-                picVehicle2Row5.Left = 354;
-                vehicle2Row5PosX = 0;
-
-                picVehicle3Row5.Left = 174;
-                vehicle3Row5PosX = 0;
-
-                picVehicle4Row5.Left = 12;
-                vehicle4Row5PosX = 0;
-
-                //reset row 1 turtle's position
-                picTurtle1Row1.Left = 535;
-                turtle1Row1PosX = 0;
-
-                picTurtle2Row1.Left = 484;
-                turtle2Row1PosX = 0;
-
-                picTurtle3Row1.Left = 433;
-                turtle3Row1PosX = 0;
-
-                picTurtle4Row1Water.Left = 335;
-                turtle4Row1PosX = 0;
-
-                picTurtle5Row1Water.Left = 284; 
-                turtle5Row1PosX = 0;
-
-                picTurtle6Row1Water.Left = 233;
-                turtle6Row1PosX = 0;
-
-                picTurtle7Row1.Left = 134;
-                turtle7Row1PosX = 0;
-
-                picTurtle8Row1.Left = 83;
-                turtle8Row1PosX = 0;
-
-                picTurtle9Row1.Left = 32;
-                turtle9Row1PosX = 0;
-
-                //reset row 2 turtle's position
-                picTurtle1Row2.Left = 534;
-                turtle1Row2PosX = 0;
-
-                picTurtle2Row2.Left = 483;
-                turtle2Row2PosX = 0;
-
-                picTurtle3Row2.Left = 384;
-                turtle3Row2PosX = 0;
-
-                picTurtle4Row2.Left = 333;
-                turtle4Row2PosX = 0;
-
-                picTurtle5Row2.Left = 233;
-                turtle5Row2PosX = 0;
-
-                picTurtle6Row2.Left = 182;
-                turtle6Row2PosX = 0;
-
-                picTurtle7Row2.Left = 83;
-                turtle7Row2PosX = 0;
-
-                picTurtle8Row2.Left = 32;
-                turtle8Row2PosX = 0;
-
-
+                resetGamePos();
                 Console.Beep();
 
                 if (lives == 2)
@@ -1414,17 +1305,246 @@ namespace Frogger
         }
         void setScore()
         {
-         if (picFrog.Bounds.IntersectsWith(picLilyPad1.Bounds)|| picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds)||picFrog.Bounds.IntersectsWith(picLilyPad3.Bounds)||picFrog.Bounds.IntersectsWith(picLilyPad4.Bounds)|| picFrog.Bounds.IntersectsWith(picLilyPad5.Bounds))
-          {
-              score_label.Text = (maxXRowReached * 10+490).ToString();
-          }
 
-           else if (hasAdvanced)
-          {
-              score_label.Text = (maxXRowReached * 10).ToString();
-         }
+            if (hasAdvanced)
+            {
+                score += 10;
+                hasAdvanced = false;
+            }
+            else if (hasReachedLilyPad)
+            {
+                score += 490;
+                hasReachedLilyPad = false;
+                maxXRowReached = 0;
+            }
+        score_label.Text = "Score   " + score;
+        }
+
+        void reachedLilyPad()
+        {
+            Console.WriteLine(lilyPadsReached);
+            if (picFrog.Bounds.IntersectsWith(picLilyPad1.Bounds))
+            {
+                if (timesHitLilypad1 >= 1)
+                {
+                    lilyPadsReached -= 1;
+                    updateLives();
+                    score -= 500;
+                }
+                timesHitLilypad1 += 1;
+                hasReachedLilyPad = true;
+                resetGamePos();
+                picLilyPad1.Image = landedLilypad;
+                hasAdvanced = false;
+                lilyPadsReached += 1;
+
+            }
+            else if (picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds)){
+                if (timesHitLilypad2 >= 1)
+                {
+                    lilyPadsReached -= 1;
+                    updateLives();
+                    score -= 500;
+                }
+                timesHitLilypad2 += 1;
+                hasReachedLilyPad = true;
+                resetGamePos();
+                picLilyPad2.Image = landedLilypad;
+                hasAdvanced = false;
+                lilyPadsReached += 1;
+            }
+            else if (picFrog.Bounds.IntersectsWith(picLilyPad3.Bounds))
+            {
+                if (timesHitLilypad3 >= 1)
+                {
+                    lilyPadsReached -= 1;
+                    updateLives();
+                    score -= 500;
+                }
+                timesHitLilypad3 += 1;
+                hasReachedLilyPad = true;
+                resetGamePos();
+                picLilyPad3.Image = landedLilypad;
+                hasAdvanced = false;
+                lilyPadsReached += 1;
+            }
+            else if (picFrog.Bounds.IntersectsWith(picLilyPad4.Bounds))
+            {
+                if (timesHitLilypad4 >= 1)
+                {
+                    lilyPadsReached -= 1;
+                    updateLives();
+                    score -= 500;
+                }
+                timesHitLilypad4 += 1;
+                hasReachedLilyPad = true;
+                resetGamePos();
+                picLilyPad4.Image = landedLilypad;
+                hasAdvanced = false;
+                lilyPadsReached += 1;
+            }
+            else if (picFrog.Bounds.IntersectsWith(picLilyPad5.Bounds))
+            {
+                if (timesHitLilypad5 >= 1)
+                {
+                    lilyPadsReached -= 1;
+                    updateLives();
+                    score -= 500;
+                }
+                timesHitLilypad5 += 1;
+                hasReachedLilyPad = true;
+                resetGamePos();
+                picLilyPad5.Image = landedLilypad;
+                hasAdvanced = false;
+                lilyPadsReached += 1;
+            }
+        }
+        void checkWin()
+        {
+            if (lilyPadsReached ==5)
+            {
+                Win();
+            }
+        }
+
+        void Win()
+        {
+            Console.WriteLine("YOU WIN!");
+        }
+        void checkHitGrass()
+        {
+            if (playerPosY == 11 && hasReachedLilyPad == false)
+            {
+                updateLives();
+            }
+        }
+        void resetGamePos()
+        {
+            ////reset player's position
+            picFrog.Left = 308;
+            picFrog.Top = 653;
+            playerPosX = 0;
+            playerPosY = 0;
+            setAimTarget(0);
 
 
+            //reset row 1 vehicle's position
+            picVehicle1Row1.Left = 535;
+            vehicle1Row1PosX = 0;
+
+            picVehicle2Row1.Left = 354;
+            vehicle2Row1PosX = 0;
+
+            picVehicle3Row1.Left = 174;
+            vehicle3Row1PosX = 0;
+
+            picVehicle4Row1.Left = 12;
+            vehicle4Row1PosX = 0;
+
+            //reset row 2 vehicle's position
+            picVehicle1Row2.Left = 12;
+            vehicle1Row2PosX = 0;
+
+            picVehicle2Row2.Left = 174;
+            vehicle2Row2PosX = 0;
+
+            picVehicle3Row2.Left = 354;
+            vehicle3Row2PosX = 0;
+
+            picVehicle4Row2.Left = 535;
+            vehicle4Row2PosX = 0;
+
+            //reset row 3 vehicle's position
+            picVehicle1Row3.Left = 535;
+            vehicle1Row3PosX = 0;
+
+            picVehicle2Row3.Left = 354;
+            vehicle2Row3PosX = 0;
+
+            picVehicle3Row3.Left = 174;
+            vehicle3Row3PosX = 0;
+
+            picVehicle4Row3.Left = 12;
+            vehicle4Row3PosX = 0;
+
+            //reset row 4 vehicle's position
+            picVehicle1Row4.Left = 12;
+            vehicle1Row4PosX = 0;
+
+            picVehicle2Row4.Left = 174;
+            vehicle2Row4PosX = 0;
+
+            picVehicle3Row4.Left = 354;
+            vehicle3Row4PosX = 0;
+
+            picVehicle4Row4.Left = 535;
+            vehicle4Row4PosX = 0;
+
+            //reset row 5 vehicle's position
+            picVehicle1Row5.Left = 535;
+            vehicle1Row5PosX = 0;
+
+            picVehicle2Row5.Left = 354;
+            vehicle2Row5PosX = 0;
+
+            picVehicle3Row5.Left = 174;
+            vehicle3Row5PosX = 0;
+
+            picVehicle4Row5.Left = 12;
+            vehicle4Row5PosX = 0;
+
+            //reset row 1 turtle's position
+            picTurtle1Row1.Left = 535;
+            turtle1Row1PosX = 0;
+
+            picTurtle2Row1.Left = 484;
+            turtle2Row1PosX = 0;
+
+            picTurtle3Row1.Left = 433;
+            turtle3Row1PosX = 0;
+
+            picTurtle4Row1Water.Left = 335;
+            turtle4Row1PosX = 0;
+
+            picTurtle5Row1Water.Left = 284;
+            turtle5Row1PosX = 0;
+
+            picTurtle6Row1Water.Left = 233;
+            turtle6Row1PosX = 0;
+
+            picTurtle7Row1.Left = 134;
+            turtle7Row1PosX = 0;
+
+            picTurtle8Row1.Left = 83;
+            turtle8Row1PosX = 0;
+
+            picTurtle9Row1.Left = 32;
+            turtle9Row1PosX = 0;
+
+            //reset row 2 turtle's position
+            picTurtle1Row2.Left = 534;
+            turtle1Row2PosX = 0;
+
+            picTurtle2Row2.Left = 483;
+            turtle2Row2PosX = 0;
+
+            picTurtle3Row2.Left = 384;
+            turtle3Row2PosX = 0;
+
+            picTurtle4Row2.Left = 333;
+            turtle4Row2PosX = 0;
+
+            picTurtle5Row2.Left = 233;
+            turtle5Row2PosX = 0;
+
+            picTurtle6Row2.Left = 182;
+            turtle6Row2PosX = 0;
+
+            picTurtle7Row2.Left = 83;
+            turtle7Row2PosX = 0;
+
+            picTurtle8Row2.Left = 32;
+            turtle8Row2PosX = 0;
         }
 
         void setAimTarget(int direction)
@@ -1570,7 +1690,7 @@ namespace Frogger
             }
             //setting the score
 
-            //setScore();
+            setScore();
             //Console.WriteLine("X: " + playerPosX + "\nY: " + playerPosY + "\nMax: " + maxXRowReached + "\nadvanced: " + hasAdvanced + "\nscore: " + maxXRowReached * 10);
 
         }
