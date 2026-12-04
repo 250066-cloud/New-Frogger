@@ -81,6 +81,11 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.picFrog = new System.Windows.Forms.PictureBox();
             this.panWater = new System.Windows.Forms.Panel();
+            this.picLilyPad1 = new System.Windows.Forms.PictureBox();
+            this.picLilyPad5 = new System.Windows.Forms.PictureBox();
+            this.picLilyPad4 = new System.Windows.Forms.PictureBox();
+            this.picLilyPad3 = new System.Windows.Forms.PictureBox();
+            this.picLilyPad2 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).BeginInit();
@@ -130,6 +135,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picFrog)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad2)).BeginInit();
             this.SuspendLayout();
             // 
             // score_label
@@ -664,12 +674,67 @@
             this.panWater.Size = new System.Drawing.Size(596, 250);
             this.panWater.TabIndex = 57;
             // 
+            // picLilyPad1
+            // 
+            this.picLilyPad1.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picLilyPad1.BackColor = System.Drawing.Color.Transparent;
+            this.picLilyPad1.Location = new System.Drawing.Point(546, 34);
+            this.picLilyPad1.Name = "picLilyPad1";
+            this.picLilyPad1.Size = new System.Drawing.Size(50, 49);
+            this.picLilyPad1.TabIndex = 58;
+            this.picLilyPad1.TabStop = false;
+            // 
+            // picLilyPad5
+            // 
+            this.picLilyPad5.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picLilyPad5.BackColor = System.Drawing.Color.Transparent;
+            this.picLilyPad5.Location = new System.Drawing.Point(19, 35);
+            this.picLilyPad5.Name = "picLilyPad5";
+            this.picLilyPad5.Size = new System.Drawing.Size(50, 49);
+            this.picLilyPad5.TabIndex = 59;
+            this.picLilyPad5.TabStop = false;
+            // 
+            // picLilyPad4
+            // 
+            this.picLilyPad4.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picLilyPad4.BackColor = System.Drawing.Color.Transparent;
+            this.picLilyPad4.Location = new System.Drawing.Point(150, 35);
+            this.picLilyPad4.Name = "picLilyPad4";
+            this.picLilyPad4.Size = new System.Drawing.Size(50, 49);
+            this.picLilyPad4.TabIndex = 60;
+            this.picLilyPad4.TabStop = false;
+            // 
+            // picLilyPad3
+            // 
+            this.picLilyPad3.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picLilyPad3.BackColor = System.Drawing.Color.Transparent;
+            this.picLilyPad3.Location = new System.Drawing.Point(283, 34);
+            this.picLilyPad3.Name = "picLilyPad3";
+            this.picLilyPad3.Size = new System.Drawing.Size(50, 49);
+            this.picLilyPad3.TabIndex = 61;
+            this.picLilyPad3.TabStop = false;
+            // 
+            // picLilyPad2
+            // 
+            this.picLilyPad2.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picLilyPad2.BackColor = System.Drawing.Color.Transparent;
+            this.picLilyPad2.Location = new System.Drawing.Point(414, 34);
+            this.picLilyPad2.Name = "picLilyPad2";
+            this.picLilyPad2.Size = new System.Drawing.Size(50, 49);
+            this.picLilyPad2.TabIndex = 62;
+            this.picLilyPad2.TabStop = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2_;
             this.ClientSize = new System.Drawing.Size(600, 761);
+            this.Controls.Add(this.picLilyPad2);
+            this.Controls.Add(this.picLilyPad3);
+            this.Controls.Add(this.picLilyPad4);
+            this.Controls.Add(this.picLilyPad5);
+            this.Controls.Add(this.picLilyPad1);
             this.Controls.Add(this.picLife3);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.picLife1);
@@ -775,6 +840,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picFrog)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLilyPad2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -833,6 +903,11 @@
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox picFrog;
         private System.Windows.Forms.Panel panWater;
+        private System.Windows.Forms.PictureBox picLilyPad1;
+        private System.Windows.Forms.PictureBox picLilyPad5;
+        private System.Windows.Forms.PictureBox picLilyPad4;
+        private System.Windows.Forms.PictureBox picLilyPad3;
+        private System.Windows.Forms.PictureBox picLilyPad2;
     }
 }
 

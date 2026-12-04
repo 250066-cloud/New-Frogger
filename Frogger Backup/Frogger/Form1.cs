@@ -41,6 +41,7 @@ namespace Frogger
         bool underwater = false;
         Image turtleUp, turtleHalf, turtleSunk;
         Image frogUp, frogRight, frogDown, frogLeft;
+        Image landedLilypad;
 
         //vehicles
 
@@ -169,6 +170,8 @@ namespace Frogger
             frogDown = (Image)frogUp.Clone(); frogDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
             frogLeft = (Image)frogUp.Clone(); frogLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
 
+            landedLilypad = new Bitmap(Properties.Resources.New_Project__3__removebg_preview11);
+
             //hide lives cover up
 
             picLife1.Hide();
@@ -192,10 +195,8 @@ namespace Frogger
             t.Start();
             
         }
-
         void fellOff()
         {
-
             //turtles
             //row 1 
 
@@ -1413,11 +1414,17 @@ namespace Frogger
         }
         void setScore()
         {
-            if (hasAdvanced)
-            {
-                score_label.Text = (maxXRowReached * 10).ToString();
+         if (picFrog.Bounds.IntersectsWith(picLilyPad1.Bounds)|| picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds)||picFrog.Bounds.IntersectsWith(picLilyPad3.Bounds)||picFrog.Bounds.IntersectsWith(picLilyPad4.Bounds)|| picFrog.Bounds.IntersectsWith(picLilyPad5.Bounds))
+          {
+              score_label.Text = (maxXRowReached * 10+490).ToString();
+          }
 
-            }
+           else if (hasAdvanced)
+          {
+              score_label.Text = (maxXRowReached * 10).ToString();
+         }
+
+
         }
 
         void setAimTarget(int direction)
@@ -1439,7 +1446,13 @@ namespace Frogger
             switch (e.KeyCode)
             {
                 case Keys.W:
-                    if (playerPosY >= 7)
+                    if (playerPosY == 10)
+                    {
+                        picFrog.Top -= 50;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
+                    else if (playerPosY >= 7)
                     {
                         picFrog.Top -= 70;
                         playerPosY += 1;
@@ -1454,7 +1467,13 @@ namespace Frogger
                     break;
 
                 case Keys.Up:
-                    if (playerPosY >= 7)
+                    if (playerPosY == 10)
+                    {
+                        picFrog.Top -= 50;
+                        playerPosY += 1;
+                        setAimTarget(0);
+                    }
+                    else if (playerPosY >= 7)
                     {
                         picFrog.Top -= 70;
                         playerPosY += 1;
@@ -1551,7 +1570,7 @@ namespace Frogger
             }
             //setting the score
 
-            setScore();
+            //setScore();
             //Console.WriteLine("X: " + playerPosX + "\nY: " + playerPosY + "\nMax: " + maxXRowReached + "\nadvanced: " + hasAdvanced + "\nscore: " + maxXRowReached * 10);
 
         }
