@@ -13,12 +13,13 @@ using System.Threading.Tasks;
 using System.Timers;
 using System.Transactions;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Header;
 
 namespace Frogger
 {
 
 
-    public partial class Form1 : Form
+    public partial class GameMenu : Form
     {
 
         protected override CreateParams CreateParams
@@ -30,6 +31,7 @@ namespace Frogger
                 return cp;
             }
         }
+
         //player 
         string next = "Leave";
         int playerPosX = 0;
@@ -40,6 +42,7 @@ namespace Frogger
         bool riding = true;
         bool underwater = false;
         int score;
+        int timeLeft = 60;
         //Lilypad
         Image landedLilypad;
         int timesHitLilypad1 = 0;
@@ -50,8 +53,18 @@ namespace Frogger
         bool hasReachedLilyPad;
         int lilyPadsReached = 0;
         Image turtleUp, turtleHalf, turtleSunk;
-        Image frogUp, frogRight, frogDown, frogLeft;
-       
+
+        //default frog skin
+        Image frogDefaultUp, frogDefaultRight, frogDefaultDown, frogDefaultLeft;
+        //default red skin
+        Image frogRedUp, frogRedRight, frogRedDown, frogRedLeft;
+        //default orange skin
+        Image frogOrangeUp, frogOrangeRight, frogOrangeDown, frogOrangeLeft;
+        //default blue skin
+        Image frogBlueUp, frogBlueRight, frogBlueDown, frogBlueLeft;
+
+
+
 
         //vehicles
 
@@ -162,11 +175,17 @@ namespace Frogger
 
         System.Windows.Forms.Timer t = new System.Windows.Forms.Timer();
 
-        public Form1()
+        public GameMenu()
         {
 
 
+
             InitializeComponent();
+
+            timeLeft = 60;
+            timerGameTimer.Start();
+            timerGameTimer.Interval = 2000;
+            timerGameTimer.Tick += timerGameTimer_Tick;
             picFrog.Anchor = AnchorStyles.None;
 
             this.DoubleBuffered = true;
@@ -175,10 +194,39 @@ namespace Frogger
             turtleHalf = new Bitmap(Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview);
             turtleSunk = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
 
-            frogUp = new Bitmap(Properties.Resources.New_Project__3__removebg_preview13);
-            frogRight = (Image)frogUp.Clone(); frogRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
-            frogDown = (Image)frogUp.Clone(); frogDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
-            frogLeft = (Image)frogUp.Clone(); frogLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+            //default frog skin
+
+            frogDefaultUp = new Bitmap(Properties.Resources.New_Project__3__removebg_preview13);
+            frogDefaultRight = (Image)frogDefaultUp.Clone(); frogDefaultRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
+            frogDefaultDown = (Image)frogDefaultUp.Clone(); frogDefaultDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
+            frogDefaultLeft = (Image)frogDefaultUp.Clone(); frogDefaultLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
+            //red frog skin
+
+            frogRedUp = new Bitmap(Properties.Resources.red1);
+            frogRedRight = (Image)frogRedUp.Clone(); frogRedRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
+            frogRedDown = (Image)frogRedUp.Clone(); frogRedDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
+            frogRedLeft = (Image)frogRedUp.Clone(); frogRedLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
+            //blue frog skin
+
+            frogBlueUp = new Bitmap(Properties.Resources.pink1);
+            frogBlueRight = (Image)frogBlueUp.Clone(); frogBlueRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
+            frogBlueDown = (Image)frogBlueUp.Clone(); frogBlueDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
+            frogBlueLeft = (Image)frogBlueUp.Clone(); frogBlueLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
+            //orange frog skin
+
+            frogOrangeUp = new Bitmap(Properties.Resources.blue2);
+            frogOrangeRight = (Image)frogOrangeUp.Clone(); frogOrangeRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
+            frogOrangeDown = (Image)frogOrangeUp.Clone(); frogOrangeDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
+            frogOrangeLeft = (Image)frogOrangeUp.Clone(); frogOrangeLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
+
+
+
+
+
 
             landedLilypad = new Bitmap(Properties.Resources.New_Project__3__removebg_preview11);
 
@@ -188,9 +236,10 @@ namespace Frogger
             picLife2.Hide();
             picLife3.Hide();
 
+            setSkin();
             //game tick controlling looping events
 
-             t.Tick += (s, e) =>
+            t.Tick += (s, e) =>
             {
                 moveCar();
                 moveTurtle();
@@ -203,11 +252,34 @@ namespace Frogger
                 setScore();
                 checkHitGrass();
                 checkWin();
+
+
                 //Thread.Sleep(1);
             };
             t.Interval = 16;
             t.Start();
-            
+
+        }
+
+        void setSkin()
+        {
+            Console.WriteLine(Skins.frogSkin);
+            switch (Skins.frogSkin)
+            {
+                case "red":
+                    picFrog.Image = frogRedUp;
+                    break;
+                case "blue":
+                    picFrog.Image = frogBlueUp;
+                    break;
+                case "orange":
+                    picFrog.Image = frogOrangeUp;
+                    break;
+                default:
+                    picFrog.Image = frogDefaultUp;
+                    break;
+
+            }
         }
         void fellOff()
         {
@@ -337,13 +409,13 @@ namespace Frogger
         }
 
         void ride()
-        { 
+        {
             //turles
             //row 1
             if (picFrog.Bounds.IntersectsWith(picTurtle1Row1.Bounds))
             {
                 riding = true;
-                picFrog.Left -= 10;;
+                picFrog.Left -= 10; ;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle2Row1.Bounds))
             {
@@ -369,7 +441,7 @@ namespace Frogger
             else if (picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds))
             {
                 riding = true;
-                picFrog.Left -= 10;;
+                picFrog.Left -= 10; ;
             }
             else if (picFrog.Bounds.IntersectsWith(picTurtle7Row1.Bounds))
             {
@@ -461,7 +533,7 @@ namespace Frogger
                 riding = true;
                 picFrog.Left -= 5;
             }
-            else { riding = false; }    
+            else { riding = false; }
 
 
         }
@@ -476,9 +548,9 @@ namespace Frogger
             {
                 picVehicle1Row1.Left -= 5;
                 vehicle1Row1PosX -= 1;
-                
+
             }
-             if (vehicle1Row1PosX <= -120)
+            if (vehicle1Row1PosX <= -120)
             {
                 picVehicle1Row1.Left = 1136;
                 vehicle1Row1PosX = 120;
@@ -588,7 +660,7 @@ namespace Frogger
             {
                 picVehicle1Row3.Left -= 5;
                 vehicle1Row3PosX -= 1;
-                
+
             }
             if (vehicle1Row3PosX <= -120)
             {
@@ -613,7 +685,7 @@ namespace Frogger
             //if (vehicle3Row1PosX >= -120)
             {
                 picVehicle3Row3.Left -= 5;
-                vehicle3Row3PosX -= 1;;
+                vehicle3Row3PosX -= 1; ;
             }
             if (vehicle3Row3PosX <= -120)
             {
@@ -699,7 +771,7 @@ namespace Frogger
             {
                 picVehicle1Row5.Left -= 5;
                 vehicle1Row5PosX -= 1;
-                
+
             }
             if (vehicle1Row5PosX <= -120)
             {
@@ -746,9 +818,9 @@ namespace Frogger
             }
         }
 
-        
 
-         void moveTurtle()
+
+        void moveTurtle()
         {
             //ROW 1
             //Turle 1
@@ -841,7 +913,7 @@ namespace Frogger
             {
                 picTurtle5Row1Water.Left -= 10;
                 turtle5Row1PosX -= 2;
-                
+
                 //go underwater
                 if (turtle5Row1PosX == -10 || turtle5Row1PosX == 50)
                 {
@@ -853,7 +925,7 @@ namespace Frogger
                     Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview);
                     picTurtle5Row1Water.Image = img;
                 }
-                 if (turtle5Row1PosX == -18 || turtle5Row1PosX == 42)
+                if (turtle5Row1PosX == -18 || turtle5Row1PosX == 42)
                 {
                     underwater = true;
                     picTurtle5Row1Water.Visible = false;
@@ -1142,7 +1214,8 @@ namespace Frogger
 
         void gameover()
         {
-            next = "MainMenu";
+            timerGameTimer.Stop();
+            next = "GameOverMenu";
             t.Stop();
             Close();
         }
@@ -1154,9 +1227,9 @@ namespace Frogger
 
         void updateLives()
         {
-            if (lives>1)
+            if (lives > 1)
             {
-                
+
                 //reset player's position
                 maxXRowReached = 0;
                 lives -= 1;
@@ -1189,20 +1262,21 @@ namespace Frogger
                 gameover();
 
             }
-            
+
         }
         void isTouching()
         {
 
-            riding = false; 
+            riding = false;
 
             // row 1
             if (picFrog.Bounds.IntersectsWith(picVehicle1Row1.Bounds))
             {
                 updateLives();
-                
+
             }
-            else if (picFrog.Bounds.IntersectsWith(picVehicle2Row1.Bounds)){
+            else if (picFrog.Bounds.IntersectsWith(picVehicle2Row1.Bounds))
+            {
                 updateLives();
             }
             else if (picFrog.Bounds.IntersectsWith(picVehicle3Row1.Bounds))
@@ -1298,7 +1372,7 @@ namespace Frogger
 
         void Drown()
         {
-            if ((riding == false && picFrog.Bounds.IntersectsWith(panWater.Bounds)) || (riding&&underwater&& (picFrog.Bounds.IntersectsWith(picTurtle4Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle5Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds))))
+            if ((riding == false && picFrog.Bounds.IntersectsWith(panWater.Bounds)) || (riding && underwater && (picFrog.Bounds.IntersectsWith(picTurtle4Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle5Row1Water.Bounds) || picFrog.Bounds.IntersectsWith(picTurtle6Row1Water.Bounds))))
             {
                 updateLives();
             }
@@ -1317,7 +1391,7 @@ namespace Frogger
                 hasReachedLilyPad = false;
                 maxXRowReached = 0;
             }
-        score_label.Text = "Score   " + score;
+            score_label.Text = "Score   " + score;
         }
 
         void reachedLilyPad()
@@ -1339,7 +1413,8 @@ namespace Frogger
                 lilyPadsReached += 1;
 
             }
-            else if (picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds)){
+            else if (picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds))
+            {
                 if (timesHitLilypad2 >= 1)
                 {
                     lilyPadsReached -= 1;
@@ -1401,7 +1476,7 @@ namespace Frogger
         }
         void checkWin()
         {
-            if (lilyPadsReached ==5)
+            if (lilyPadsReached == 5)
             {
                 Win();
             }
@@ -1409,7 +1484,10 @@ namespace Frogger
 
         void Win()
         {
-            Console.WriteLine("YOU WIN!");
+            timerGameTimer.Stop();
+            next = "WinMenu";
+            t.Stop();
+            Close();
         }
         void checkHitGrass()
         {
@@ -1420,6 +1498,11 @@ namespace Frogger
         }
         void resetGamePos()
         {
+
+            //reset timer
+            timeLeft = 60;
+            probarTimer.Value = timeLeft;
+
             ////reset player's position
             picFrog.Left = 308;
             picFrog.Top = 653;
@@ -1549,16 +1632,49 @@ namespace Frogger
 
         void setAimTarget(int direction)
         {
-
-            switch (direction)
+            switch (Skins.frogSkin)
             {
-                case 90: picFrog.Image = frogRight; break;
-                case 180: picFrog.Image = frogDown; break;
-                case 270: picFrog.Image = frogLeft; break;
-                default: picFrog.Image = frogUp; break;
-
+                case "red":
+                    switch (direction)
+                    {
+                        case 90: picFrog.Image = frogRedRight; break;
+                        case 180: picFrog.Image = frogRedDown; break;
+                        case 270: picFrog.Image = frogRedLeft; break;
+                        default: picFrog.Image = frogRedUp; break;
+                    }
+                    break;
+                case "blue":
+                    switch (direction)
+                    {
+                        case 90: picFrog.Image = frogBlueRight; break;
+                        case 180: picFrog.Image = frogBlueDown; break;
+                        case 270: picFrog.Image = frogBlueLeft; break;
+                        default: picFrog.Image = frogBlueUp; break;
+                    }
+                    break;
+                case "orange":
+                    switch (direction)
+                    {
+                        case 90: picFrog.Image = frogOrangeRight; break;
+                        case 180: picFrog.Image = frogOrangeDown; break;
+                        case 270: picFrog.Image = frogOrangeLeft; break;
+                        default: picFrog.Image = frogOrangeUp; break;
+                    }
+                    break;
+                default:
+                    switch (direction)
+                    {
+                        case 90: picFrog.Image = frogDefaultRight; break;
+                        case 180: picFrog.Image = frogDefaultDown; break;
+                        case 270: picFrog.Image = frogDefaultLeft; break;
+                        default: picFrog.Image = frogDefaultUp; break;
+                    }
+                    break;
             }
+        
         }
+
+        
         private void onKeyPress(object sender, KeyEventArgs e)
         {
             //player movement
@@ -1609,14 +1725,15 @@ namespace Frogger
 
                 //move down
                 case Keys.S:
-                    if (playerPosY >7)
+                    if (playerPosY > 7)
                     {
                         picFrog.Top += 70;
                         playerPosY -= 1;
                         hasAdvanced = false;
                         setAimTarget(180);
                     }
-                        else if (playerPosY >0){
+                    else if (playerPosY > 0)
+                    {
                         picFrog.Top += 50;
                         playerPosY -= 1;
                         hasAdvanced = false;
@@ -1626,7 +1743,7 @@ namespace Frogger
                     break;
 
                 case Keys.Down:
-                    if (playerPosY >7)
+                    if (playerPosY > 7)
                     {
                         picFrog.Top += 70;
                         playerPosY -= 1;
@@ -1647,7 +1764,7 @@ namespace Frogger
                     {
                         picFrog.Left += picFrog.Width;
                         playerPosX += 1;
-                        setAimTarget(90);   
+                        setAimTarget(90);
                     }
                     break;
 
@@ -1678,7 +1795,7 @@ namespace Frogger
                         playerPosX -= 1;
                         setAimTarget(270);
                     }
-                    break; 
+                    break;
             }
 
             //setting the  max row reached
@@ -1703,6 +1820,18 @@ namespace Frogger
         private void picTurtle1Row2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void timerGameTimer_Tick(object sender, EventArgs e)
+        {
+
+            timeLeft--;
+            probarTimer.Value = timeLeft;
+            if (timeLeft <= 0)
+            {
+                timeLeft = 60;
+                updateLives();
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)

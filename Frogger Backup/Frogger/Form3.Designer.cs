@@ -37,16 +37,16 @@
             this.butPlayAgain.BackColor = System.Drawing.Color.Transparent;
             this.butPlayAgain.FlatAppearance.BorderSize = 0;
             this.butPlayAgain.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.butPlayAgain.Location = new System.Drawing.Point(152, 265);
+            this.butPlayAgain.Location = new System.Drawing.Point(146, 315);
             this.butPlayAgain.Name = "butPlayAgain";
-            this.butPlayAgain.Size = new System.Drawing.Size(313, 53);
+            this.butPlayAgain.Size = new System.Drawing.Size(322, 53);
             this.butPlayAgain.TabIndex = 0;
             this.butPlayAgain.UseVisualStyleBackColor = false;
             this.butPlayAgain.Click += new System.EventHandler(this.butPlayAgain_Click);
             // 
             // butExit
             // 
-            this.butExit.Location = new System.Drawing.Point(229, 491);
+            this.butExit.Location = new System.Drawing.Point(242, 476);
             this.butExit.Name = "butExit";
             this.butExit.Size = new System.Drawing.Size(132, 41);
             this.butExit.TabIndex = 1;
@@ -57,13 +57,14 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::Frogger.Properties.Resources.unnamed;
+            this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2___1_;
             this.ClientSize = new System.Drawing.Size(600, 761);
             this.Controls.Add(this.butExit);
             this.Controls.Add(this.butPlayAgain);
             this.ForeColor = System.Drawing.Color.CornflowerBlue;
             this.Name = "Form3";
             this.Text = "Form3";
+            this.Load += new System.EventHandler(this.Form3_Load);
             this.ResumeLayout(false);
 
         }

@@ -17,22 +17,40 @@ namespace Frogger
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            string next = "Game";
-            Form1 game;
-            Form3 mainMenu;
+            string next = "MainMenu";
+            GameMenu gameMenu;
+            Form3 gameOverMenu;
+            Win winMenu;
+            MainMenu mainMenu;
+            skinSelect skinSelect;
             while (next != "Leave")
             {
                 switch (next)
                 {
                     case "Game":
-                        game = new Form1();
-                        Application.Run(game);
-                        next = game.getNext();
+                        gameMenu = new GameMenu();
+                        Application.Run(gameMenu);
+                        next = gameMenu.getNext();
+                        break;
+                    case "GameOverMenu":
+                        gameOverMenu = new Form3();
+                        Application.Run(gameOverMenu);
+                        next = gameOverMenu.getNext();
+                        break;
+                    case "WinMenu":
+                        winMenu = new Win();
+                        Application.Run(winMenu);
+                        next = winMenu.getNext();
                         break;
                     case "MainMenu":
-                        mainMenu = new Form3();
+                        mainMenu = new MainMenu();
                         Application.Run(mainMenu);
                         next = mainMenu.getNext();
+                        break;
+                    case "SkinSelectMenu":
+                        skinSelect = new skinSelect();
+                        Application.Run(skinSelect);
+                        next = skinSelect.getNext();
                         break;
 
 

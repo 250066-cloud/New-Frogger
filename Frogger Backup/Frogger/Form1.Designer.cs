@@ -1,6 +1,6 @@
 ﻿namespace Frogger
 {
-    partial class Form1
+    partial class GameMenu
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GameMenu));
             this.score_label = new System.Windows.Forms.Label();
             this.picVehicle1Row1 = new System.Windows.Forms.PictureBox();
             this.picVehicle1Row2 = new System.Windows.Forms.PictureBox();
@@ -86,6 +87,9 @@
             this.picLilyPad4 = new System.Windows.Forms.PictureBox();
             this.picLilyPad3 = new System.Windows.Forms.PictureBox();
             this.picLilyPad2 = new System.Windows.Forms.PictureBox();
+            this.labTimer = new System.Windows.Forms.Label();
+            this.probarTimer = new System.Windows.Forms.ProgressBar();
+            this.timerGameTimer = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).BeginInit();
@@ -658,7 +662,7 @@
             // 
             this.picFrog.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.picFrog.BackColor = System.Drawing.Color.Transparent;
-            this.picFrog.Image = global::Frogger.Properties.Resources.New_Project__3__removebg_preview13;
+            this.picFrog.Image = global::Frogger.Properties.Resources.red1;
             this.picFrog.Location = new System.Drawing.Point(308, 653);
             this.picFrog.Name = "picFrog";
             this.picFrog.Size = new System.Drawing.Size(25, 24);
@@ -724,12 +728,43 @@
             this.picLilyPad2.TabIndex = 62;
             this.picLilyPad2.TabStop = false;
             // 
-            // Form1
+            // labTimer
+            // 
+            this.labTimer.AutoSize = true;
+            this.labTimer.BackColor = System.Drawing.Color.Transparent;
+            this.labTimer.Font = new System.Drawing.Font("Ravie", 15F);
+            this.labTimer.ForeColor = System.Drawing.Color.Yellow;
+            this.labTimer.Location = new System.Drawing.Point(491, 717);
+            this.labTimer.Name = "labTimer";
+            this.labTimer.Size = new System.Drawing.Size(105, 27);
+            this.labTimer.TabIndex = 0;
+            this.labTimer.Text = "TIMER";
+            // 
+            // probarTimer
+            // 
+            this.probarTimer.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.probarTimer.ForeColor = System.Drawing.Color.Lime;
+            this.probarTimer.Location = new System.Drawing.Point(357, 721);
+            this.probarTimer.Maximum = 60;
+            this.probarTimer.Name = "probarTimer";
+            this.probarTimer.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.probarTimer.RightToLeftLayout = true;
+            this.probarTimer.Size = new System.Drawing.Size(129, 23);
+            this.probarTimer.TabIndex = 63;
+            this.probarTimer.UseWaitCursor = true;
+            // 
+            // timerGameTimer
+            // 
+            this.timerGameTimer.Tick += new System.EventHandler(this.timerGameTimer_Tick);
+            // 
+            // GameMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2_;
             this.ClientSize = new System.Drawing.Size(600, 761);
+            this.Controls.Add(this.probarTimer);
+            this.Controls.Add(this.labTimer);
             this.Controls.Add(this.picLife3);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.picLife1);
@@ -787,8 +822,9 @@
             this.Controls.Add(this.picLilyPad4);
             this.Controls.Add(this.picLilyPad5);
             this.Controls.Add(this.picLilyPad1);
-            this.Name = "Form1";
+            this.Name = "GameMenu";
             this.ShowIcon = false;
+            this.Text = "Frogger (GameMenu)";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.onKeyPress);
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).EndInit();
@@ -908,6 +944,9 @@
         private System.Windows.Forms.PictureBox picLilyPad4;
         private System.Windows.Forms.PictureBox picLilyPad3;
         private System.Windows.Forms.PictureBox picLilyPad2;
+        private System.Windows.Forms.Label labTimer;
+        private System.Windows.Forms.ProgressBar probarTimer;
+        private System.Windows.Forms.Timer timerGameTimer;
     }
 }
 

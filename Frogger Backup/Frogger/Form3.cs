@@ -36,7 +36,7 @@ namespace Frogger
 
         private void butPlayAgain_Click(object sender, EventArgs e)
         {
-            next = "Game";
+            next = "MainMenu";
             Close();
         }
 
@@ -44,6 +44,11 @@ namespace Frogger
         {
             next = "Leave";
             Close();
+        }
+
+        private void Form3_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

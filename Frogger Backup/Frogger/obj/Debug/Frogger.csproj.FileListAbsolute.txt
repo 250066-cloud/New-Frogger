@@ -188,7 +188,6 @@ C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\bin\De
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.csproj.AssemblyReference.cache
-C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.Form1.resources
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.Form3.resources
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.Properties.Resources.resources
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.csproj.GenerateResource.cache
@@ -196,3 +195,7 @@ C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\De
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.csproj.Up2Date
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.exe
 C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.pdb
+C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.Win.resources
+C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.GameMenu.resources
+C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.MainMenu.resources
+C:\Users\ywesh\source\repos\New-Frogger\02\12\2026\Frogger Backup\Frogger\obj\Debug\Frogger.skinSelect.resources
