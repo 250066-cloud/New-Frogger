@@ -1750,7 +1750,7 @@ namespace Frogger
                         hasAdvanced = false;
                         setAimTarget(180);
                     }
-                    if (playerPosY > 0)
+                    else if (playerPosY > 0)
                     {
                         picFrog.Top += 50;
                         playerPosY -= 1;
