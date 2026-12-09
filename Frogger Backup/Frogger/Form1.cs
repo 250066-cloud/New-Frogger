@@ -182,6 +182,36 @@ namespace Frogger
 
             InitializeComponent();
 
+            // Hide the entities
+            //player
+            picFrog.Visible = false;
+
+            //Logs
+            picLog1Row1.Visible = false;
+            picLog2Row1.Visible = false;
+            picLog3Row1.Visible = false;
+            picLog1Row2.Visible = false;
+            picLog2Row2.Visible = false;
+
+            //Turtles
+            picTurtle1Row1.Visible = false;
+            picTurtle2Row1.Visible = false;
+            picTurtle3Row1.Visible = false;
+            picTurtle4Row1Water.Visible = false;
+            picTurtle5Row1Water.Visible = false;
+            picTurtle6Row1Water.Visible = false;
+            picTurtle7Row1.Visible = false;
+            picTurtle8Row1.Visible = false;
+            picTurtle9Row1.Visible = false;
+            picTurtle1Row2.Visible = false;
+            picTurtle2Row2.Visible = false;
+            picTurtle3Row2.Visible = false;
+            picTurtle4Row2.Visible = false;
+            picTurtle5Row2.Visible = false;
+            picTurtle6Row2.Visible = false;
+            picTurtle7Row2.Visible = false;
+            picTurtle8Row2.Visible = false;
+
             timeLeft = 60;
             timerGameTimer.Start();
             timerGameTimer.Interval = 2000;
@@ -253,6 +283,8 @@ namespace Frogger
                 checkHitGrass();
                 checkWin();
 
+                this.Invalidate();
+
 
                 //Thread.Sleep(1);
             };
@@ -261,6 +293,57 @@ namespace Frogger
 
         }
 
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+
+            // Draw Logs 
+            DrawSprite(e.Graphics, picLog1Row1);
+            DrawSprite(e.Graphics, picLog2Row1);
+            DrawSprite(e.Graphics, picLog3Row1);
+            DrawSprite(e.Graphics, picLog1Row2);
+            DrawSprite(e.Graphics, picLog2Row2);
+
+            // Draw Turtles (Bottom layer)
+            DrawSprite(e.Graphics, picTurtle1Row1);
+            DrawSprite(e.Graphics, picTurtle2Row1);
+            DrawSprite(e.Graphics, picTurtle3Row1);
+
+            // Only draw diving turtles when they aren't submerged
+            if (!underwater)
+            {
+                DrawSprite(e.Graphics, picTurtle4Row1Water);
+                DrawSprite(e.Graphics, picTurtle5Row1Water);
+                DrawSprite(e.Graphics, picTurtle6Row1Water);
+            }
+
+            DrawSprite(e.Graphics, picTurtle7Row1);
+            DrawSprite(e.Graphics, picTurtle8Row1);
+            DrawSprite(e.Graphics, picTurtle9Row1);
+
+            // Draw 2nd row of Turtles
+            DrawSprite(e.Graphics, picTurtle1Row2);
+            DrawSprite(e.Graphics, picTurtle2Row2);
+            DrawSprite(e.Graphics, picTurtle3Row2);
+            DrawSprite(e.Graphics, picTurtle4Row2);
+            DrawSprite(e.Graphics, picTurtle5Row2);
+            DrawSprite(e.Graphics, picTurtle6Row2);
+            DrawSprite(e.Graphics, picTurtle7Row2);
+            DrawSprite(e.Graphics, picTurtle8Row2);
+
+
+            // 3. Draw the Frog LAST so it renders transparently over logs & turtles
+            DrawSprite(e.Graphics, picFrog);
+        }
+
+        // Helper method to draw any PictureBox's image at its current hitbox position/size
+        private void DrawSprite(Graphics g, PictureBox pb)
+        {
+            if (pb != null && pb.Image != null)
+            {
+                g.DrawImage(pb.Image, pb.Bounds);
+            }
+        }
         void setSkin()
         {
             Console.WriteLine(Skins.frogSkin);
@@ -397,12 +480,12 @@ namespace Frogger
 
             // Row2
 
-            //Log2
-            else if (picFrog.Bounds.IntersectsWith(picLog1Row2.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            //Log1
+            else if (picFrog.Bounds.IntersectsWith(picLog1Row2.Bounds) && picFrog.Right<= 0)
             {
                 updateLives();
             }
-            else if (picFrog.Bounds.IntersectsWith(picLog2Row2.Bounds) && picFrog.Right >= this.ClientSize.Width)
+            else if (picFrog.Bounds.IntersectsWith(picLog2Row2.Bounds) && picFrog.Right <= 0)
             {
                 updateLives();
             }
@@ -872,13 +955,11 @@ namespace Frogger
                 //go underwater
                 if (turtle4Row1PosX == -10 || turtle4Row1PosX == 50)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle4Row1Water.Image = img;
+                    picTurtle4Row1Water.Image = turtleSunk;
                 }
                 if (turtle4Row1PosX == -14 || turtle4Row1PosX == 46)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview);
-                    picTurtle4Row1Water.Image = img;
+                    picTurtle4Row1Water.Image = turtleHalf;
                 }
                 if (turtle4Row1PosX == -18 || turtle4Row1PosX == 42)
                 {
@@ -892,13 +973,11 @@ namespace Frogger
                 if (turtle4Row1PosX == -28 || turtle4Row1PosX == 32)
                 {
                     underwater = false;
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle4Row1Water.Image = img;
+                    picTurtle4Row1Water.Image = turtleSunk;
                 }
                 if (turtle4Row1PosX == -32 || turtle4Row1PosX == 28)
                 {
-                    Image img = new Bitmap(Properties.Resources.Turtle___Frogger_29___10_removebg_preview);
-                    picTurtle4Row1Water.Image = img;
+                    picTurtle4Row1Water.Image = turtleUp;
                 }
             }
             if (turtle4Row1PosX <= -120)
@@ -917,13 +996,11 @@ namespace Frogger
                 //go underwater
                 if (turtle5Row1PosX == -10 || turtle5Row1PosX == 50)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle5Row1Water.Image = img;
+                    picTurtle5Row1Water.Image = turtleSunk;
                 }
                 if (turtle5Row1PosX == -14 || turtle5Row1PosX == 46)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview);
-                    picTurtle5Row1Water.Image = img;
+                    picTurtle5Row1Water.Image = turtleHalf;
                 }
                 if (turtle5Row1PosX == -18 || turtle5Row1PosX == 42)
                 {
@@ -936,14 +1013,12 @@ namespace Frogger
                 }
                 if (turtle5Row1PosX == -28 || turtle5Row1PosX == 32)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle5Row1Water.Image = img;
+                    picTurtle5Row1Water.Image = turtleSunk; ;
                     underwater = false;
                 }
                 if (turtle5Row1PosX == -32 || turtle5Row1PosX == 28)
                 {
-                    Image img = new Bitmap(Properties.Resources.Turtle___Frogger_29___10_removebg_preview);
-                    picTurtle5Row1Water.Image = img;
+                    picTurtle5Row1Water.Image = turtleUp;
                 }
             }
             if (turtle5Row1PosX <= -120)
@@ -962,13 +1037,11 @@ namespace Frogger
                 //go underwater
                 if (turtle6Row1PosX == -10 || turtle6Row1PosX == 50)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle6Row1Water.Image = img;
+                    picTurtle6Row1Water.Image = turtleSunk;
                 }
                 if (turtle6Row1PosX == -14 || turtle6Row1PosX == 46)
                 {
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_225809121_removebg_preview__1__removebg_preview);
-                    picTurtle6Row1Water.Image = img;
+                    picTurtle6Row1Water.Image = turtleHalf;
                 }
                 if (turtle6Row1PosX == -18 || turtle6Row1PosX == 42)
                 {
@@ -982,13 +1055,11 @@ namespace Frogger
                 if (turtle6Row1PosX == -28 || turtle6Row1PosX == 32)
                 {
                     underwater = false;
-                    Image img = new Bitmap(Properties.Resources.Screenshot_2026_11_27_223232_removebg_preview__1__removebg_preview);
-                    picTurtle6Row1Water.Image = img;
+                    picTurtle6Row1Water.Image = turtleSunk;
                 }
                 if (turtle6Row1PosX == -32 || turtle6Row1PosX == 28)
                 {
-                    Image img = new Bitmap(Properties.Resources.Turtle___Frogger_29___10_removebg_preview);
-                    picTurtle6Row1Water.Image = img;
+                    picTurtle6Row1Water.Image = turtleUp; ;
                 }
             }
             if (turtle6Row1PosX <= -120)
@@ -1474,6 +1545,12 @@ namespace Frogger
                 lilyPadsReached += 1;
             }
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
         void checkWin()
         {
             if (lilyPadsReached == 5)

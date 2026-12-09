@@ -90,6 +90,11 @@
             this.labTimer = new System.Windows.Forms.Label();
             this.probarTimer = new System.Windows.Forms.ProgressBar();
             this.timerGameTimer = new System.Windows.Forms.Timer(this.components);
+            this.labFiveHundred3 = new System.Windows.Forms.Label();
+            this.labFiveHundred4 = new System.Windows.Forms.Label();
+            this.labFiveHundred2 = new System.Windows.Forms.Label();
+            this.labFiveHundred1 = new System.Windows.Forms.Label();
+            this.labFiveHundred5 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle1Row3)).BeginInit();
@@ -757,12 +762,78 @@
             // 
             this.timerGameTimer.Tick += new System.EventHandler(this.timerGameTimer_Tick);
             // 
+            // labFiveHundred3
+            // 
+            this.labFiveHundred3.AutoSize = true;
+            this.labFiveHundred3.BackColor = System.Drawing.Color.Transparent;
+            this.labFiveHundred3.Font = new System.Drawing.Font("Ravie", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labFiveHundred3.ForeColor = System.Drawing.Color.Yellow;
+            this.labFiveHundred3.Location = new System.Drawing.Point(278, 45);
+            this.labFiveHundred3.Name = "labFiveHundred3";
+            this.labFiveHundred3.Size = new System.Drawing.Size(62, 30);
+            this.labFiveHundred3.TabIndex = 0;
+            this.labFiveHundred3.Text = "500";
+            this.labFiveHundred3.Click += new System.EventHandler(this.label2_Click);
+            // 
+            // labFiveHundred4
+            // 
+            this.labFiveHundred4.AutoSize = true;
+            this.labFiveHundred4.BackColor = System.Drawing.Color.Transparent;
+            this.labFiveHundred4.Font = new System.Drawing.Font("Ravie", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labFiveHundred4.ForeColor = System.Drawing.Color.Yellow;
+            this.labFiveHundred4.Location = new System.Drawing.Point(145, 45);
+            this.labFiveHundred4.Name = "labFiveHundred4";
+            this.labFiveHundred4.Size = new System.Drawing.Size(62, 30);
+            this.labFiveHundred4.TabIndex = 64;
+            this.labFiveHundred4.Text = "500";
+            // 
+            // labFiveHundred2
+            // 
+            this.labFiveHundred2.AutoSize = true;
+            this.labFiveHundred2.BackColor = System.Drawing.Color.Transparent;
+            this.labFiveHundred2.Font = new System.Drawing.Font("Ravie", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labFiveHundred2.ForeColor = System.Drawing.Color.Yellow;
+            this.labFiveHundred2.Location = new System.Drawing.Point(409, 45);
+            this.labFiveHundred2.Name = "labFiveHundred2";
+            this.labFiveHundred2.Size = new System.Drawing.Size(62, 30);
+            this.labFiveHundred2.TabIndex = 65;
+            this.labFiveHundred2.Text = "500";
+            // 
+            // labFiveHundred1
+            // 
+            this.labFiveHundred1.AutoSize = true;
+            this.labFiveHundred1.BackColor = System.Drawing.Color.Transparent;
+            this.labFiveHundred1.Font = new System.Drawing.Font("Ravie", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labFiveHundred1.ForeColor = System.Drawing.Color.Yellow;
+            this.labFiveHundred1.Location = new System.Drawing.Point(541, 45);
+            this.labFiveHundred1.Name = "labFiveHundred1";
+            this.labFiveHundred1.Size = new System.Drawing.Size(62, 30);
+            this.labFiveHundred1.TabIndex = 66;
+            this.labFiveHundred1.Text = "500";
+            // 
+            // labFiveHundred5
+            // 
+            this.labFiveHundred5.AutoSize = true;
+            this.labFiveHundred5.BackColor = System.Drawing.Color.Transparent;
+            this.labFiveHundred5.Font = new System.Drawing.Font("Ravie", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labFiveHundred5.ForeColor = System.Drawing.Color.Yellow;
+            this.labFiveHundred5.Location = new System.Drawing.Point(15, 45);
+            this.labFiveHundred5.Name = "labFiveHundred5";
+            this.labFiveHundred5.Size = new System.Drawing.Size(62, 30);
+            this.labFiveHundred5.TabIndex = 67;
+            this.labFiveHundred5.Text = "500";
+            // 
             // GameMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2_;
             this.ClientSize = new System.Drawing.Size(600, 761);
+            this.Controls.Add(this.labFiveHundred5);
+            this.Controls.Add(this.labFiveHundred1);
+            this.Controls.Add(this.labFiveHundred2);
+            this.Controls.Add(this.labFiveHundred4);
+            this.Controls.Add(this.labFiveHundred3);
             this.Controls.Add(this.probarTimer);
             this.Controls.Add(this.labTimer);
             this.Controls.Add(this.picLife3);
@@ -947,6 +1018,11 @@
         private System.Windows.Forms.Label labTimer;
         private System.Windows.Forms.ProgressBar probarTimer;
         private System.Windows.Forms.Timer timerGameTimer;
+        private System.Windows.Forms.Label labFiveHundred3;
+        private System.Windows.Forms.Label labFiveHundred4;
+        private System.Windows.Forms.Label labFiveHundred2;
+        private System.Windows.Forms.Label labFiveHundred1;
+        private System.Windows.Forms.Label labFiveHundred5;
     }
 }
 
