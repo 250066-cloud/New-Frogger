@@ -212,6 +212,14 @@ namespace Frogger
             picTurtle7Row2.Visible = false;
             picTurtle8Row2.Visible = false;
 
+
+            labFiveHundred1.Visible = false;
+            labFiveHundred2.Visible = false;
+            labFiveHundred3.Visible = false;
+            labFiveHundred4.Visible = false;
+            labFiveHundred5.Visible = false;
+
+
             timeLeft = 60;
             timerGameTimer.Start();
             timerGameTimer.Interval = 2000;
@@ -1478,11 +1486,11 @@ namespace Frogger
                 }
                 timesHitLilypad1 += 1;
                 hasReachedLilyPad = true;
+                labFiveHundred1.Visible = true;
                 resetGamePos();
                 picLilyPad1.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
-
             }
             else if (picFrog.Bounds.IntersectsWith(picLilyPad2.Bounds))
             {
@@ -1493,11 +1501,13 @@ namespace Frogger
                     score -= 500;
                 }
                 timesHitLilypad2 += 1;
+                labFiveHundred2.Visible = true;
                 hasReachedLilyPad = true;
                 resetGamePos();
                 picLilyPad2.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
+                
             }
             else if (picFrog.Bounds.IntersectsWith(picLilyPad3.Bounds))
             {
@@ -1509,10 +1519,12 @@ namespace Frogger
                 }
                 timesHitLilypad3 += 1;
                 hasReachedLilyPad = true;
+                labFiveHundred3.Visible = true;
                 resetGamePos();
                 picLilyPad3.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
+                
             }
             else if (picFrog.Bounds.IntersectsWith(picLilyPad4.Bounds))
             {
@@ -1524,10 +1536,12 @@ namespace Frogger
                 }
                 timesHitLilypad4 += 1;
                 hasReachedLilyPad = true;
+                labFiveHundred4.Visible = true;
                 resetGamePos();
                 picLilyPad4.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
+                
             }
             else if (picFrog.Bounds.IntersectsWith(picLilyPad5.Bounds))
             {
@@ -1539,14 +1553,36 @@ namespace Frogger
                 }
                 timesHitLilypad5 += 1;
                 hasReachedLilyPad = true;
+                labFiveHundred5.Visible = true;
                 resetGamePos();
                 picLilyPad5.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
+                
             }
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labFiveHundred4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labFiveHundred5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labFiveHundred2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labFiveHundred1_Click(object sender, EventArgs e)
         {
 
         }
@@ -1579,6 +1615,16 @@ namespace Frogger
             //reset timer
             timeLeft = 60;
             probarTimer.Value = timeLeft;
+
+            //reset 500 labels
+
+            labFiveHundred1.Visible = false;
+            labFiveHundred2.Visible = false;
+            labFiveHundred3.Visible = false;
+            labFiveHundred4.Visible = false;
+            labFiveHundred5.Visible = false;
+
+            //labFiveHundred1.Visible = false;
 
             ////reset player's position
             picFrog.Left = 308;
