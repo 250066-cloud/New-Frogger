@@ -301,5 +301,14 @@
   <ItemGroup>
     <None Include="Resources\red1.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\New Project %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\New Project %281%291.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\New Project %282%29.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

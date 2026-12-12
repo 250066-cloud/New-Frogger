@@ -47,7 +47,7 @@ namespace Frogger
         }
         private void butPlayAgain_Click(object sender, EventArgs e)
         {
-            next = "Game";
+            next = "MainMenu";
             Close();
         }
 

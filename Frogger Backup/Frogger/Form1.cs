@@ -212,10 +212,10 @@ namespace Frogger
             picTurtle7Row2.Visible = false;
             picTurtle8Row2.Visible = false;
 
-
+            //
             labFiveHundred1.Visible = false;
-            labFiveHundred2.Visible = false;
-            labFiveHundred3.Visible = false;
+            labFiveHundred2.Visible = false; 
+            labFiveHundred3.Visible = false; 
             labFiveHundred4.Visible = false;
             labFiveHundred5.Visible = false;
 
@@ -305,6 +305,7 @@ namespace Frogger
         {
             base.OnPaint(e);
 
+
             // Draw Logs 
             DrawSprite(e.Graphics, picLog1Row1);
             DrawSprite(e.Graphics, picLog2Row1);
@@ -338,6 +339,8 @@ namespace Frogger
             DrawSprite(e.Graphics, picTurtle6Row2);
             DrawSprite(e.Graphics, picTurtle7Row2);
             DrawSprite(e.Graphics, picTurtle8Row2);
+
+
 
 
             // 3. Draw the Frog LAST so it renders transparently over logs & turtles
@@ -1486,8 +1489,14 @@ namespace Frogger
                 }
                 timesHitLilypad1 += 1;
                 hasReachedLilyPad = true;
-                labFiveHundred1.Visible = true;
                 resetGamePos();
+
+                //show 500 label for a second
+                labFiveHundred1.Visible = true;
+                var hide = new System.Windows.Forms.Timer { Interval = 500 };
+                hide.Tick += (s, e) => { labFiveHundred1.Visible = false; hide.Stop(); hide.Dispose(); };
+                hide.Start();
+
                 picLilyPad1.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
@@ -1500,14 +1509,22 @@ namespace Frogger
                     updateLives();
                     score -= 500;
                 }
+                
                 timesHitLilypad2 += 1;
-                labFiveHundred2.Visible = true;
+                
                 hasReachedLilyPad = true;
+                
                 resetGamePos();
+
+                //show 500 label for a second
+                labFiveHundred2.Visible = true;
+                var hide = new System.Windows.Forms.Timer { Interval = 500 };
+                hide.Tick += (s, e) => { labFiveHundred2.Visible = false; hide.Stop(); hide.Dispose(); };
+                hide.Start();
+
                 picLilyPad2.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
-                
             }
             else if (picFrog.Bounds.IntersectsWith(picLilyPad3.Bounds))
             {
@@ -1519,8 +1536,16 @@ namespace Frogger
                 }
                 timesHitLilypad3 += 1;
                 hasReachedLilyPad = true;
-                labFiveHundred3.Visible = true;
+                
+
                 resetGamePos();
+
+                //show 500 label for a second
+                labFiveHundred3.Visible = true;
+                var hide = new System.Windows.Forms.Timer { Interval = 500 };
+                hide.Tick += (s, e) => { labFiveHundred3.Visible = false; hide.Stop(); hide.Dispose(); };
+                hide.Start();
+
                 picLilyPad3.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
@@ -1534,9 +1559,18 @@ namespace Frogger
                     updateLives();
                     score -= 500;
                 }
+                labFiveHundred4.Visible = true;
                 timesHitLilypad4 += 1;
                 hasReachedLilyPad = true;
+
+                //show 500 label for a second
+                
                 labFiveHundred4.Visible = true;
+                var hide = new System.Windows.Forms.Timer { Interval = 500 };
+                hide.Tick += (s, e) => { labFiveHundred4.Visible = false; hide.Stop(); hide.Dispose(); };
+                hide.Start();
+
+
                 resetGamePos();
                 picLilyPad4.Image = landedLilypad;
                 hasAdvanced = false;
@@ -1551,10 +1585,19 @@ namespace Frogger
                     updateLives();
                     score -= 500;
                 }
+                labFiveHundred5.Visible = true; 
                 timesHitLilypad5 += 1;
                 hasReachedLilyPad = true;
-                labFiveHundred5.Visible = true;
+                
+                
                 resetGamePos();
+
+                //show 500 label for a second
+                labFiveHundred5.Visible = true;
+                var hide = new System.Windows.Forms.Timer { Interval = 500 };
+                hide.Tick += (s, e) => { labFiveHundred5.Visible = false; hide.Stop(); hide.Dispose(); };
+                hide.Start();
+
                 picLilyPad5.Image = landedLilypad;
                 hasAdvanced = false;
                 lilyPadsReached += 1;
@@ -1611,18 +1654,12 @@ namespace Frogger
         }
         void resetGamePos()
         {
+            
 
             //reset timer
             timeLeft = 60;
             probarTimer.Value = timeLeft;
 
-            //reset 500 labels
-
-            labFiveHundred1.Visible = false;
-            labFiveHundred2.Visible = false;
-            labFiveHundred3.Visible = false;
-            labFiveHundred4.Visible = false;
-            labFiveHundred5.Visible = false;
 
             //labFiveHundred1.Visible = false;
 
