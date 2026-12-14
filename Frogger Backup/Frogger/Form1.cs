@@ -44,7 +44,8 @@ namespace Frogger
         int score;
         int timeLeft = 60;
         //Lilypad
-        Image landedLilypad;
+        Image landedLilypadDefault, landedLilypadRed, landedLilypadBlue, landedLilypadOrange;
+        
         int timesHitLilypad1 = 0;
         int timesHitLilypad2 = 0;
         int timesHitLilypad3 = 0;
@@ -266,7 +267,10 @@ namespace Frogger
 
 
 
-            landedLilypad = new Bitmap(Properties.Resources.New_Project__3__removebg_preview11);
+            landedLilypadDefault = new Bitmap(Properties.Resources.New_Project__3__removebg_preview11);
+            landedLilypadRed = new Bitmap(Properties.Resources.red___Copy);
+            landedLilypadBlue = new Bitmap(Properties.Resources.pink___Copy);
+            landedLilypadOrange = new Bitmap(Properties.Resources.blue___Copy);
 
             //hide lives cover up
 
@@ -1497,7 +1501,22 @@ namespace Frogger
                 hide.Tick += (s, e) => { labFiveHundred1.Visible = false; hide.Stop(); hide.Dispose(); };
                 hide.Start();
 
-                picLilyPad1.Image = landedLilypad;
+                switch (Skins.frogSkin)
+                {
+                    case "red":
+                        picLilyPad1.Image = landedLilypadRed;
+                        break;
+                    case "blue":
+                        picLilyPad1.Image = landedLilypadBlue;
+                        break;
+                    case "orange":
+                        picLilyPad1.Image = landedLilypadOrange;
+                        break;
+                    default:
+                        picLilyPad1.Image = landedLilypadDefault;
+                        break;
+                }
+                
                 hasAdvanced = false;
                 lilyPadsReached += 1;
             }
@@ -1522,7 +1541,21 @@ namespace Frogger
                 hide.Tick += (s, e) => { labFiveHundred2.Visible = false; hide.Stop(); hide.Dispose(); };
                 hide.Start();
 
-                picLilyPad2.Image = landedLilypad;
+                switch (Skins.frogSkin)
+                {
+                    case "red":
+                        picLilyPad2.Image = landedLilypadRed;
+                        break;
+                    case "blue":
+                        picLilyPad2.Image = landedLilypadBlue;
+                        break;
+                    case "orange":
+                        picLilyPad2.Image = landedLilypadOrange;
+                        break;
+                    default:
+                        picLilyPad2.Image = landedLilypadDefault;
+                        break;
+                }
                 hasAdvanced = false;
                 lilyPadsReached += 1;
             }
@@ -1546,7 +1579,21 @@ namespace Frogger
                 hide.Tick += (s, e) => { labFiveHundred3.Visible = false; hide.Stop(); hide.Dispose(); };
                 hide.Start();
 
-                picLilyPad3.Image = landedLilypad;
+                switch (Skins.frogSkin)
+                {
+                    case "red":
+                        picLilyPad3.Image = landedLilypadRed;
+                        break;
+                    case "blue":
+                        picLilyPad3.Image = landedLilypadBlue;
+                        break;
+                    case "orange":
+                        picLilyPad3.Image = landedLilypadOrange;
+                        break;
+                    default:
+                        picLilyPad3.Image = landedLilypadDefault;
+                        break;
+                }
                 hasAdvanced = false;
                 lilyPadsReached += 1;
                 
@@ -1572,7 +1619,21 @@ namespace Frogger
 
 
                 resetGamePos();
-                picLilyPad4.Image = landedLilypad;
+                switch (Skins.frogSkin)
+                {
+                    case "red":
+                        picLilyPad4.Image = landedLilypadRed;
+                        break;
+                    case "blue":
+                        picLilyPad4.Image = landedLilypadBlue;
+                        break;
+                    case "orange":
+                        picLilyPad4.Image = landedLilypadOrange;
+                        break;
+                    default:
+                        picLilyPad4.Image = landedLilypadDefault;
+                        break;
+                }
                 hasAdvanced = false;
                 lilyPadsReached += 1;
                 
@@ -1598,7 +1659,21 @@ namespace Frogger
                 hide.Tick += (s, e) => { labFiveHundred5.Visible = false; hide.Stop(); hide.Dispose(); };
                 hide.Start();
 
-                picLilyPad5.Image = landedLilypad;
+                switch (Skins.frogSkin)
+                {
+                    case "red":
+                        picLilyPad5.Image = landedLilypadRed;
+                        break;
+                    case "blue":
+                        picLilyPad5.Image = landedLilypadBlue;
+                        break;
+                    case "orange":
+                        picLilyPad5.Image = landedLilypadOrange;
+                        break;
+                    default:
+                        picLilyPad5.Image = landedLilypadDefault;
+                        break;
+                }
                 hasAdvanced = false;
                 lilyPadsReached += 1;
                 

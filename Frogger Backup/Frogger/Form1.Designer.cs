@@ -771,7 +771,7 @@
             // 
             this.labFiveHundred1.BackColor = System.Drawing.Color.Transparent;
             this.labFiveHundred1.Image = global::Frogger.Properties.Resources.New_Project__2_;
-            this.labFiveHundred1.Location = new System.Drawing.Point(529, 26);
+            this.labFiveHundred1.Location = new System.Drawing.Point(529, 23);
             this.labFiveHundred1.Name = "labFiveHundred1";
             this.labFiveHundred1.Size = new System.Drawing.Size(70, 70);
             this.labFiveHundred1.TabIndex = 64;

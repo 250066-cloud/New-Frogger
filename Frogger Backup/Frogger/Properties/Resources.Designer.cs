@@ -73,6 +73,16 @@ namespace Frogger.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap blue___Copy {
+            get {
+                object obj = ResourceManager.GetObject("blue - Copy", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap blue1 {
             get {
                 object obj = ResourceManager.GetObject("blue1", resourceCulture);
@@ -383,6 +393,16 @@ namespace Frogger.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap pink___Copy {
+            get {
+                object obj = ResourceManager.GetObject("pink - Copy", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap pink1 {
             get {
                 object obj = ResourceManager.GetObject("pink1", resourceCulture);
@@ -396,6 +416,16 @@ namespace Frogger.Properties {
         internal static System.Drawing.Bitmap red {
             get {
                 object obj = ResourceManager.GetObject("red", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap red___Copy {
+            get {
+                object obj = ResourceManager.GetObject("red - Copy", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
