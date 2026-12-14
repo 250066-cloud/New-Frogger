@@ -754,9 +754,10 @@
             // probarTimer
             // 
             this.probarTimer.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.probarTimer.BackColor = System.Drawing.SystemColors.Control;
             this.probarTimer.ForeColor = System.Drawing.Color.Lime;
             this.probarTimer.Location = new System.Drawing.Point(357, 721);
-            this.probarTimer.Maximum = 60;
+            this.probarTimer.Maximum = 30;
             this.probarTimer.Name = "probarTimer";
             this.probarTimer.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.probarTimer.RightToLeftLayout = true;

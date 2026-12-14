@@ -42,7 +42,7 @@ namespace Frogger
         bool riding = true;
         bool underwater = false;
         int score;
-        int timeLeft = 60;
+        int timeLeft = 30;
         //Lilypad
         Image landedLilypadDefault, landedLilypadRed, landedLilypadBlue, landedLilypadOrange;
         
@@ -221,7 +221,7 @@ namespace Frogger
             labFiveHundred5.Visible = false;
 
 
-            timeLeft = 60;
+            timeLeft = 30;
             timerGameTimer.Start();
             timerGameTimer.Interval = 2000;
             timerGameTimer.Tick += timerGameTimer_Tick;
