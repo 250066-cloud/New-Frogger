@@ -360,6 +360,7 @@
             this.picLife3.Size = new System.Drawing.Size(49, 45);
             this.picLife3.TabIndex = 22;
             this.picLife3.TabStop = false;
+            this.picLife3.Click += new System.EventHandler(this.picLife3_Click);
             // 
             // picVehicle1Row5
             // 

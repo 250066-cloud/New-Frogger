@@ -366,15 +366,28 @@ namespace Frogger
             {
                 case "red":
                     picFrog.Image = frogRedUp;
+                    pictureBox1.Image = frogRedUp;
+                    pictureBox2.Image = frogRedUp;
+                    pictureBox3.Image = frogRedUp;
+
                     break;
                 case "blue":
                     picFrog.Image = frogBlueUp;
+                    pictureBox1.Image = frogBlueUp;
+                    pictureBox2.Image = frogBlueUp;
+                    pictureBox3.Image = frogBlueUp;
                     break;
                 case "orange":
                     picFrog.Image = frogOrangeUp;
+                    pictureBox1.Image= frogOrangeUp;
+                    pictureBox2.Image= frogOrangeUp;
+                    pictureBox3.Image= frogOrangeUp;
                     break;
                 default:
                     picFrog.Image = frogDefaultUp;
+                    pictureBox1.Image = frogDefaultUp;
+                    pictureBox2.Image = frogDefaultUp;
+                    pictureBox3.Image = frogDefaultUp;
                     break;
 
             }
@@ -1686,6 +1699,11 @@ namespace Frogger
         }
 
         private void labFiveHundred4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picLife3_Click(object sender, EventArgs e)
         {
 
         }
