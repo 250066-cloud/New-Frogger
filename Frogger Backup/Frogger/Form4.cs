@@ -71,5 +71,11 @@ namespace Frogger
             Close();
             
         }
+
+        private void butLeaderboard_Click(object sender, EventArgs e)
+        {
+            next = "leaderboard";
+            Close();
+        }
     }
 }

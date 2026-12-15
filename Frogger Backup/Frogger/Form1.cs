@@ -44,7 +44,7 @@ namespace Frogger
         int score;
         int timeLeft = 30;
         //Lilypad
-        Image landedLilypadDefault, landedLilypadRed, landedLilypadBlue, landedLilypadOrange;
+        Image landedLilypadDefault, landedLilypadRed, landedLilypadBlue, landedLilypadOrange, landedLilypadDarryn;
         
         int timesHitLilypad1 = 0;
         int timesHitLilypad2 = 0;
@@ -63,6 +63,7 @@ namespace Frogger
         Image frogOrangeUp, frogOrangeRight, frogOrangeDown, frogOrangeLeft;
         //default blue skin
         Image frogBlueUp, frogBlueRight, frogBlueDown, frogBlueLeft;
+        Image frogDarrynUp, frogDarrynRight, frogDarrynDown, frogDarrynLeft;
 
 
 
@@ -262,6 +263,13 @@ namespace Frogger
             frogOrangeLeft = (Image)frogOrangeUp.Clone(); frogOrangeLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
 
 
+            //darryn frog skin
+
+            frogDarrynUp = new Bitmap(Properties.Resources.images__6_);
+            frogDarrynRight = (Image)frogDarrynUp.Clone(); frogDarrynRight.RotateFlip(RotateFlipType.Rotate90FlipNone);
+            frogDarrynDown = (Image)frogDarrynUp.Clone(); frogDarrynDown.RotateFlip(RotateFlipType.Rotate180FlipNone);
+            frogDarrynLeft = (Image)frogDarrynUp.Clone(); frogDarrynLeft.RotateFlip(RotateFlipType.Rotate270FlipNone);
+
 
 
 
@@ -271,6 +279,7 @@ namespace Frogger
             landedLilypadRed = new Bitmap(Properties.Resources.red___Copy);
             landedLilypadBlue = new Bitmap(Properties.Resources.pink___Copy);
             landedLilypadOrange = new Bitmap(Properties.Resources.blue___Copy);
+            landedLilypadDarryn = new Bitmap(Properties.Resources.images_big_6_);
 
             //hide lives cover up
 
@@ -383,6 +392,12 @@ namespace Frogger
                     pictureBox1.Image= frogOrangeUp;
                     pictureBox2.Image= frogOrangeUp;
                     pictureBox3.Image= frogOrangeUp;
+                    break;
+                case "darryn":
+                    picFrog.Image = frogDarrynUp;
+                    pictureBox1.Image = frogDarrynUp;
+                    pictureBox2.Image = frogDarrynUp;
+                    pictureBox3.Image = frogDarrynUp;
                     break;
                 default:
                     picFrog.Image = frogDefaultUp;
@@ -1526,6 +1541,9 @@ namespace Frogger
                     case "orange":
                         picLilyPad1.Image = landedLilypadOrange;
                         break;
+                    case "darryn":
+                        picLilyPad1.Image = landedLilypadDarryn;
+                        break;
                     default:
                         picLilyPad1.Image = landedLilypadDefault;
                         break;
@@ -1566,6 +1584,9 @@ namespace Frogger
                     case "orange":
                         picLilyPad2.Image = landedLilypadOrange;
                         break;
+                    case "darryn":
+                        picLilyPad2.Image = landedLilypadDarryn;
+                        break;
                     default:
                         picLilyPad2.Image = landedLilypadDefault;
                         break;
@@ -1603,6 +1624,9 @@ namespace Frogger
                         break;
                     case "orange":
                         picLilyPad3.Image = landedLilypadOrange;
+                        break;
+                    case "darryn":
+                        picLilyPad3.Image = landedLilypadDarryn;
                         break;
                     default:
                         picLilyPad3.Image = landedLilypadDefault;
@@ -1644,6 +1668,9 @@ namespace Frogger
                     case "orange":
                         picLilyPad4.Image = landedLilypadOrange;
                         break;
+                    case "darryn":
+                        picLilyPad4.Image = landedLilypadDarryn;
+                        break;
                     default:
                         picLilyPad4.Image = landedLilypadDefault;
                         break;
@@ -1683,6 +1710,9 @@ namespace Frogger
                         break;
                     case "orange":
                         picLilyPad5.Image = landedLilypadOrange;
+                        break;
+                    case "darryn":
+                        picLilyPad5.Image = landedLilypadDarryn;
                         break;
                     default:
                         picLilyPad5.Image = landedLilypadDefault;
@@ -1751,7 +1781,7 @@ namespace Frogger
             
 
             //reset timer
-            timeLeft = 60;
+            timeLeft = 30;
             probarTimer.Value = timeLeft;
 
 
@@ -1913,6 +1943,15 @@ namespace Frogger
                         case 180: picFrog.Image = frogOrangeDown; break;
                         case 270: picFrog.Image = frogOrangeLeft; break;
                         default: picFrog.Image = frogOrangeUp; break;
+                    }
+                    break;
+                case "darryn":
+                    switch (direction)
+                    {
+                        case 90: picFrog.Image = frogDarrynRight; break;
+                        case 180: picFrog.Image = frogDarrynDown; break;
+                        case 270: picFrog.Image = frogDarrynLeft; break;
+                        default: picFrog.Image = frogDarrynUp; break;
                     }
                     break;
                 default:
@@ -2083,7 +2122,7 @@ namespace Frogger
             probarTimer.Value = timeLeft;
             if (timeLeft <= 0)
             {
-                timeLeft = 60;
+                timeLeft = 30;
                 updateLives();
             }
         }

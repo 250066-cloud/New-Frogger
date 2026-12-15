@@ -22,6 +22,7 @@ namespace Frogger
             Form3 gameOverMenu;
             Win winMenu;
             MainMenu mainMenu;
+            Frogger_Leaderboard leaderboard;
             skinSelect skinSelect;
             while (next != "Leave")
             {
@@ -51,6 +52,11 @@ namespace Frogger
                         skinSelect = new skinSelect();
                         Application.Run(skinSelect);
                         next = skinSelect.getNext();
+                        break;
+                    case "leaderboard":
+                        leaderboard = new Frogger_Leaderboard();
+                        Application.Run(leaderboard);
+                        next = leaderboard.getNext();
                         break;
 
 

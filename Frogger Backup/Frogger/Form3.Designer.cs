@@ -30,6 +30,7 @@
         {
             this.butPlayAgain = new System.Windows.Forms.Button();
             this.butExit = new System.Windows.Forms.Button();
+            this.butLeaderboard = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // butPlayAgain
@@ -53,12 +54,22 @@
             this.butExit.UseVisualStyleBackColor = true;
             this.butExit.Click += new System.EventHandler(this.butExit_Click);
             // 
+            // butLeaderboard
+            // 
+            this.butLeaderboard.Location = new System.Drawing.Point(109, 399);
+            this.butLeaderboard.Name = "butLeaderboard";
+            this.butLeaderboard.Size = new System.Drawing.Size(400, 44);
+            this.butLeaderboard.TabIndex = 2;
+            this.butLeaderboard.UseVisualStyleBackColor = true;
+            this.butLeaderboard.Click += new System.EventHandler(this.butLeaderboard_Click);
+            // 
             // Form3
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::Frogger.Properties.Resources.frogger_background__2___1_;
             this.ClientSize = new System.Drawing.Size(600, 761);
+            this.Controls.Add(this.butLeaderboard);
             this.Controls.Add(this.butExit);
             this.Controls.Add(this.butPlayAgain);
             this.ForeColor = System.Drawing.Color.CornflowerBlue;
@@ -73,5 +84,6 @@
 
         private System.Windows.Forms.Button butPlayAgain;
         private System.Windows.Forms.Button butExit;
+        private System.Windows.Forms.Button butLeaderboard;
     }
 }

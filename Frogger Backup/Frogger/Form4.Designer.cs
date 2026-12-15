@@ -59,6 +59,7 @@
             this.butLeaderboard.Size = new System.Drawing.Size(496, 57);
             this.butLeaderboard.TabIndex = 2;
             this.butLeaderboard.UseVisualStyleBackColor = true;
+            this.butLeaderboard.Click += new System.EventHandler(this.butLeaderboard_Click);
             // 
             // butExit
             // 

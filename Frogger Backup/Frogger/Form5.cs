@@ -75,6 +75,18 @@ namespace Frogger
             Skins.frogSkin = "orange";
             Close();
         }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            next = "Game";
+            Skins.frogSkin = "darryn";
+            Close();
+        }
+
+        private void skinSelect_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

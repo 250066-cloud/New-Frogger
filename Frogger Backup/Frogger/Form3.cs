@@ -28,6 +28,12 @@ namespace Frogger
             butExit.BackColor = Color.Transparent;
             butExit.FlatAppearance.MouseOverBackColor = Color.Transparent;
             butExit.FlatAppearance.MouseDownBackColor = Color.Transparent;
+
+            butLeaderboard.FlatStyle = FlatStyle.Flat;
+            butLeaderboard.FlatAppearance.BorderSize = 0;
+            butLeaderboard.BackColor = Color.Transparent;
+            butLeaderboard.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            butLeaderboard.FlatAppearance.MouseDownBackColor = Color.Transparent;
         }
         public string getNext()
         {
@@ -49,6 +55,12 @@ namespace Frogger
         private void Form3_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void butLeaderboard_Click(object sender, EventArgs e)
+        {
+            next = "leaderboard";
+            Close();
         }
     }
 }

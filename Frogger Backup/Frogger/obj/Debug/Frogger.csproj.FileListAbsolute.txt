@@ -202,3 +202,4 @@ C:\Users\250066\source\repos\New-Frogger\Frogger Backup\Frogger\obj\Debug\Frogge
 C:\Users\250066\source\repos\New-Frogger\Frogger Backup\Frogger\obj\Debug\Frogger.MainMenu.resources
 C:\Users\250066\source\repos\New-Frogger\Frogger Backup\Frogger\obj\Debug\Frogger.skinSelect.resources
 C:\Users\250066\source\repos\New-Frogger\Frogger Backup\Frogger\obj\Debug\Frogger.Win.resources
+C:\Users\250066\source\repos\New-Frogger\Frogger Backup\Frogger\obj\Debug\Frogger.Frogger_Leaderboard.resources
